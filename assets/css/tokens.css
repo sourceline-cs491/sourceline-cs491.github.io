@@ -1,0 +1,144 @@
+/* Generated from the Sourceline design system (design/design-system/tokens.json in web-app). Do not edit by hand. */
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../fonts/AtkinsonHyperlegibleNext-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../fonts/AtkinsonHyperlegibleNext-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Mono";
+  src: url("../fonts/AtkinsonHyperlegibleMono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Mono";
+  src: url("../fonts/AtkinsonHyperlegibleMono-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --canvas: #F6F7F9;
+  --surface: #FFFFFF;
+  --surface-raised: #FFFFFF;
+  --surface-sunken: #EDF0F3;
+  --ink: #15191F;
+  --ink-secondary: #475061;
+  --ink-muted: #5A6372;
+  --line: #DDE1E6;
+  --line-strong: #7D8593;
+  --line-uncertain: #3B4350;
+  --accent: #24497A;
+  --accent-hover: #1A385F;
+  --on-accent: #FFFFFF;
+  --focus: #2E66AD;
+  --sev-critical: #B3261E;
+  --sev-high: #C2570F;
+  --sev-medium: #A47709;
+  --sev-low: #7C8999;
+  --mark: #5C6573;
+  --mark-soft: #C9CED6;
+  --danger: #A3201C;
+  --shadow-overlay: 0 8px 24px rgba(21,25,31,0.12), 0 2px 6px rgba(21,25,31,0.08);
+
+  --font-sans: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --font-mono: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+  --title-page: 600 24px/32px var(--font-sans);
+  --title-section: 600 18px/26px var(--font-sans);
+  --title-panel: 600 16px/24px var(--font-sans);
+  --text-body: 400 14px/20px var(--font-sans);
+  --text-strong: 600 14px/20px var(--font-sans);
+  --text-small: 400 13px/18px var(--font-sans);
+  --text-caption: 400 12px/16px var(--font-sans);
+  --id-body: 400 13px/20px var(--font-mono);
+  --id-title: 600 22px/30px var(--font-mono);
+  --id-provenance: 400 12px/16px var(--font-mono);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --radius-mark: 2px;
+  --radius-control: 4px;
+  --radius-panel: 6px;
+  --row-regular: 44px;
+  --row-compact: 36px;
+  --control: 36px;
+  --content-max: 1280px;
+  --stroke-hairline: 1px;
+  --stroke-uncertain: 1.5px;
+  --stroke-focus: 2px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --canvas: #121417;
+    --surface: #1A1D21;
+    --surface-raised: #22262B;
+    --surface-sunken: #0E1013;
+    --ink: #E3E6EA;
+    --ink-secondary: #AEB5BF;
+    --ink-muted: #99A1AC;
+    --line: #2B3036;
+    --line-strong: #737B87;
+    --line-uncertain: #B6BDC6;
+    --accent: #93B2DD;
+    --accent-hover: #ADC5E7;
+    --on-accent: #0E1A2B;
+    --focus: #93B2DD;
+    --sev-critical: #FF8F85;
+    --sev-high: #E89558;
+    --sev-medium: #B99D4F;
+    --sev-low: #7E8C9A;
+    --mark: #A3ABB6;
+    --mark-soft: #3A4047;
+    --danger: #FF8A80;
+    --shadow-overlay: 0 8px 24px rgba(0,0,0,0.45);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #121417;
+  --surface: #1A1D21;
+  --surface-raised: #22262B;
+  --surface-sunken: #0E1013;
+  --ink: #E3E6EA;
+  --ink-secondary: #AEB5BF;
+  --ink-muted: #99A1AC;
+  --line: #2B3036;
+  --line-strong: #737B87;
+  --line-uncertain: #B6BDC6;
+  --accent: #93B2DD;
+  --accent-hover: #ADC5E7;
+  --on-accent: #0E1A2B;
+  --focus: #93B2DD;
+  --sev-critical: #FF8F85;
+  --sev-high: #E89558;
+  --sev-medium: #B99D4F;
+  --sev-low: #7E8C9A;
+  --mark: #A3ABB6;
+  --mark-soft: #3A4047;
+  --danger: #FF8A80;
+  --shadow-overlay: 0 8px 24px rgba(0,0,0,0.45);
+}
