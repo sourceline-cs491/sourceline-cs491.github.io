@@ -1,14 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sourceline: recover the SBOM from stripped firmware</title>
 <meta name="description" content="Sourceline finds the open-source libraries and versions inside stripped MIPS32 and ARM32 firmware binaries, maps them to known CVEs and exports a CycloneDX SBOM. A senior design project at Bilkent University.">
 <link rel="canonical" href="https://sourceline-cs491.github.io/">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#121417">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sourceline">
@@ -28,20 +27,34 @@
 
 <link rel="preload" href="/assets/fonts/AtkinsonHyperlegibleNext-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/AtkinsonHyperlegibleNext-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/AtkinsonHyperlegibleMono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/AtkinsonHyperlegibleMono-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/css/tokens.css" as="style">
 <script>
   (function () {
     try {
       var t = localStorage.getItem('theme');
-      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      if (t !== 'light' && t !== 'dark') t = 'dark';
       document.documentElement.setAttribute('data-theme', t);
     } catch (e) {}
     document.documentElement.classList.add('js');
+    // If the motion scripts never start, show every animated part as a still.
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        document.querySelectorAll('[data-stage], [data-reveal]').forEach(function (s) {
+          if (!s.hasAttribute('data-ready')) s.classList.add('is-done');
+        });
+      }, 2000);
+    });
   })();
 </script>
-<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/marketing-tokens.css">
 <link rel="stylesheet" href="/assets/css/site.css">
 <link rel="stylesheet" href="/assets/css/app-figure.css">
 <script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/vendor/gsap.min.js" defer></script>
+<script src="/assets/js/hero.js" defer></script>
+<script src="/assets/js/reveal.js" defer></script>
 
 <script type="application/ld+json">
 {
@@ -84,20 +97,77 @@
 <main id="main" tabindex="-1">
 
   <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap">
-      <p class="eyebrow">Senior design project, Bilkent University</p>
-      <h1 id="hero-title">Recover the SBOM from stripped firmware.</h1>
-      <p class="lead">Sourceline lists the open-source libraries compiled into stripped MIPS32 and ARM32 firmware, the versions their code matches and the known CVEs for those versions. It exports the result as a CycloneDX software bill of materials (SBOM). <strong>Every result shows the evidence behind it.</strong></p>
-      <div class="actions">
-        <a class="btn btn--primary btn--lg" href="#how">See how it works</a>
-        <a class="btn btn--lg" href="#output">See the SBOM it writes</a>
-      </div>
-      <dl class="meta">
-        <div><dt>Status</dt><dd>In development</dd></div>
-        <div><dt>CS491 demo</dt><dd>December 2026</dd></div>
-        <div><dt>Pronunciation</dt><dd>SORSS-line, like “source line”</dd></div>
-      </dl>
+    <div class="wrap hero__grid">
+      <h1 id="hero-title" class="hero__title">Find the open-source code inside device firmware.</h1>
 
+      <div class="hero__text">
+        <p class="hero__lead">Sourceline looks inside router and camera firmware and lists the open-source libraries built into it, their versions and the known vulnerabilities for those versions. Every result comes with its evidence, and the list exports as a standard SBOM file.</p>
+        <div class="actions">
+          <a class="btn btn--primary btn--lg" href="#how">See how it works</a>
+          <a class="btn btn--lg" href="#output">See the SBOM it writes</a>
+        </div>
+      </div>
+
+      <figure class="stage" data-stage aria-labelledby="stage-label stage-caption">
+        <div class="stage__bar">
+          <p class="stage__label" id="stage-label">Example data, not a real analysis</p>
+          <button class="btn btn--quiet stage__ctrl" type="button">
+            <span class="stage__ctrl-skip">Skip to result</span>
+            <span class="stage__ctrl-replay">Replay</span>
+          </button>
+        </div>
+
+        <div class="stage__body">
+          <svg class="stage__svg" aria-hidden="true" focusable="false"></svg>
+
+          <div class="groups" aria-hidden="true">
+            <div class="group group--zlib"><span class="group__rule"></span><span class="group__name">zlib</span><span class="group__marks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+            <div class="group"><span class="group__name">libexpat</span><span class="group__marks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+            <div class="group"><span class="group__name">libpng</span><span class="group__marks"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+            <div class="group"><span class="group__name">Mbed TLS</span><span class="group__marks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+            <div class="group"><span class="group__name">FreeType</span><span class="group__marks"><i></i><i></i><i></i><i></i><i></i></span></div>
+            <div class="group group--none"><span class="group__name">No library match</span><span class="group__marks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+            <p class="groups__key"><i></i>One function</p>
+          </div>
+
+          <div class="result">
+            <div class="result__head">
+              <p class="result__title">zlib</p>
+              <p class="result__prov"><span class="visually-hidden">corpus example, method identify-v1.1, matched 20XX-XX-XX</span><span class="result__prov-typed" aria-hidden="true"><span>corpus example</span><span>method identify-v1.1</span><span>matched 20XX-XX-XX</span></span></p>
+            </div>
+            <div class="versions">
+              <p class="versions__head">Versions<span class="count">2</span></p>
+              <div class="review">
+                <span class="review__edge" aria-hidden="true"></span>
+                <p class="review__title">These versions can't be told apart in this binary</p>
+                <p class="review__text">They are identical in it. CVEs that affect only some of them need review.</p>
+              </div>
+              <p class="vset">1.2.11, 1.2.12</p>
+            </div>
+            <dl class="cve">
+              <div><dt>Vulnerability</dt><dd class="mono">CVE-20XX-0001</dd></div>
+              <div><dt>Severity</dt><dd><span class="meter" data-level="high" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>High</dd></div>
+              <div><dt>Applies to</dt><dd><span class="flag">Review</span>Only if <span class="mono">1.2.12</span></dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <figcaption class="stage__caption" id="stage-caption">Each bar is one function found in the firmware's machine code, grouped by the library it matches. zlib matches versions <span class="mono">1.2.11</span> and <span class="mono">1.2.12</span> equally, so both are reported, and a vulnerability that affects only <span class="mono">1.2.12</span> is flagged for review.</figcaption>
+      </figure>
+
+      <div class="hero__more">
+        <dl class="meta">
+          <div><dt>Project</dt><dd>Senior design, Bilkent University</dd></div>
+          <div><dt>Status</dt><dd>In development</dd></div>
+          <div><dt>CS491 demo</dt><dd>December 2026</dd></div>
+          <div><dt>Pronunciation</dt><dd>SORSS-line, like “source line”</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="example" aria-label="Example analysis overview">
+    <div class="wrap">
       <figure class="figure">
         <p class="figure-note">Example analysis. Example Router X1 is not a real device, and these numbers are not measured results.</p>
         <div class="frame">
