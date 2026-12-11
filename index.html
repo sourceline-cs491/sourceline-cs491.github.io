@@ -152,7 +152,7 @@
           </div>
         </div>
 
-        <figcaption class="stage__caption" id="stage-caption">Each bar is one function found in the firmware's machine code, grouped by the library it matches. zlib matches versions <span class="mono">1.2.11</span> and <span class="mono">1.2.12</span> equally, so both are reported, and a vulnerability that affects only <span class="mono">1.2.12</span> is flagged for review.</figcaption>
+        <figcaption class="stage__caption" id="stage-caption">Each bar is one function found in the firmware's machine code, grouped by the library it matches, or under No library match when it matches none. zlib matches versions <span class="mono">1.2.11</span> and <span class="mono">1.2.12</span> equally, so both are reported, and a vulnerability that affects only <span class="mono">1.2.12</span> is flagged for review.</figcaption>
       </figure>
 
       <div class="hero__more">
@@ -251,7 +251,7 @@
             </div>
           </div>
         </div>
-        <figcaption><b>Figure 1</b><span>Analysis overview in the Sourceline web app: the components found, the binaries they were found in, and the CVEs by severity.</span></figcaption>
+        <figcaption><b>Figure 1</b><span>Analysis overview in the Sourceline web app: the components found, how many of the 214 binaries contain them, and the CVEs by severity.</span></figcaption>
       </figure>
     </div>
   </section>
@@ -499,7 +499,12 @@
 <pre class="lines" id="sbom-vulnerability"><code><span class="ln">{</span>
 <span class="ln">  <span class="k">"id"</span>: "CVE-20XX-0001",</span>
 <span class="ln">  <span class="k">"source"</span>: { <span class="k">"name"</span>: "NVD" },</span>
-<span class="ln">  <span class="k">"ratings"</span>: [{ <span class="k">"severity"</span>: "high", <span class="k">"method"</span>: "CVSSv31" }],</span>
+<span class="ln">  <span class="k">"ratings"</span>: [{</span>
+<span class="ln">    <span class="k">"score"</span>: 7.5,</span>
+<span class="ln">    <span class="k">"severity"</span>: "high",</span>
+<span class="ln">    <span class="k">"method"</span>: "CVSSv31",</span>
+<span class="ln">    <span class="k">"vector"</span>: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"</span>
+<span class="ln">  }],</span>
 <span class="ln">  <span class="k">"affects"</span>: [{</span>
 <span class="ln">    <span class="k">"ref"</span>: "c-zlib",</span>
 <span class="ln">    <span class="k">"versions"</span>: [</span>
@@ -509,7 +514,7 @@
 <span class="ln">  }]</span>
 <span class="ln">}</span></code></pre>
           </div>
-          <figcaption><b>Figure 3</b><span>The zlib component and one of its CVEs, as the example at the top of the page would export them. Both versions are kept, and the CVE marks <span class="mono">1.2.12</span> affected and <span class="mono">1.2.11</span> unaffected: the file's form of “Only if <span class="mono">1.2.12</span>”. CVE IDs are placeholders.</span></figcaption>
+          <figcaption><b>Figure 3</b><span>The zlib component and one of its CVEs, as the example at the top of the page would export them. Both versions are kept, and the CVE marks <span class="mono">1.2.12</span> affected and <span class="mono">1.2.11</span> unaffected: the file's form of “Only if <span class="mono">1.2.12</span>”. The CVE and its rating are placeholders.</span></figcaption>
         </figure>
       </div>
     </div>
