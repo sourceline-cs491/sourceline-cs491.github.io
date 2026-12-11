@@ -104,7 +104,9 @@
         observer.unobserve(entry.target);
         play(entry.target);
       });
-    }, { threshold: 0.2 });
+    // Start once the section's top is 15% into the viewport. A ratio
+    // threshold never fires for a section taller than the viewport allows.
+    }, { threshold: 0, rootMargin: '0px 0px -15% 0px' });
     sections.forEach(function (s) { observer.observe(s); });
 
     window.addEventListener('beforeprint', settleAll);
