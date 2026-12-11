@@ -498,7 +498,7 @@ main:focus { outline: none; }
 .defs dt { font: var(--reading); font-weight: 600; }
 .defs dd { font: var(--reading); color: var(--ink-secondary); }
 @media (max-width: 520px) { .defs > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); } }
-.bench__h, .crew__h { font: var(--title-section); margin: var(--space-6) 0 var(--space-3); }
+.bench__h, .docs__h, .crew__h { font: var(--title-section); margin: var(--space-6) 0 var(--space-3); }
 .bench__table th:first-child { position: sticky; left: 0; z-index: 2; background: var(--surface); }
 .bench__table thead th:first-child { z-index: 3; }
 .bench__table td.num { width: 1%; }
@@ -547,11 +547,6 @@ main:focus { outline: none; }
 .table th:first-child, .table td:first-child { padding-left: var(--space-4); }
 .table th:last-child, .table td:last-child { padding-right: var(--space-4); }
 .table th.num, .table td.num { text-align: right; }
-.table .muted { color: var(--ink-secondary); }
-.table .doc { font-weight: 600; }
-.table .doc-sub { display: block; font: var(--text-small); color: var(--ink-secondary); font-weight: 400; margin-top: 2px; max-width: 52ch; }
-.table td.nowrap { white-space: nowrap; }
-.after-note { margin-top: var(--space-4); color: var(--ink-secondary); }
 
 /* Scope */
 
@@ -561,6 +556,27 @@ main:focus { outline: none; }
 .scope li { padding: var(--space-3) 0; font: var(--reading); border-bottom: var(--stroke-hairline) solid var(--line); color: var(--ink-secondary); }
 .scope li b { color: var(--ink); font-weight: 600; }
 @media (max-width: 760px) { .scope { grid-template-columns: 1fr; gap: var(--space-6); } }
+
+/* Reports: the course documents on hairline rows, grouped by course. */
+
+.docs__term:first-of-type .docs__h { margin-top: 0; }
+.docs__list { list-style: none; margin: 0; padding: 0; border-top: var(--stroke-hairline) solid var(--line-strong); }
+.docs__row {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 12rem) auto;
+  column-gap: var(--space-5); align-items: baseline;
+  padding: var(--space-4) 0; border-bottom: var(--stroke-hairline) solid var(--line);
+}
+.docs__doc { display: grid; gap: 2px; max-width: var(--mk-measure); }
+.docs__name { font: var(--reading); font-weight: 600; }
+.docs__sub, .docs__due { font: var(--reading); color: var(--ink-secondary); }
+.docs__due { font-variant-numeric: tabular-nums; }
+.docs__due--unset { color: var(--ink-muted); }
+.docs__file { font: var(--reading); color: var(--ink-muted); justify-self: end; }
+@media (max-width: 640px) {
+  /* Name first, then one meta line: the due date, then the file. */
+  .docs__row { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-4); }
+  .docs__doc { flex: 1 1 100%; }
+}
 
 /* Team: names on a hairline grid. */
 
