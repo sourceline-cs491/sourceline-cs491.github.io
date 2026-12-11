@@ -90,6 +90,7 @@
 .app .rest td { color: var(--ink-secondary); }
 .files { list-style: none; display: flex; flex-direction: column; gap: 10px; }
 .files li { display: flex; justify-content: space-between; gap: var(--space-3); }
+.more { margin-top: var(--space-3); }
 .files .cap { font: var(--text-caption); color: var(--ink-muted); white-space: nowrap; }
 
 .legend--first { margin-top: var(--space-3); }
@@ -119,3 +120,6 @@
   .app .panel--table, .app-nav span:not(.cur) { display: none; }
   .ulab { width: 128px; }
 }
+.app .table td.applies { white-space: normal; }
+.panel--below { margin-top: var(--space-5); }
+.shown { margin-top: var(--space-2); font: var(--text-caption); color: var(--ink-muted); }
