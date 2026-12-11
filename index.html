@@ -368,23 +368,26 @@
     </div>
   </section>
 
-  <section class="section" id="evidence" aria-labelledby="evidence-title">
+  <section class="section" id="evidence" aria-labelledby="evidence-title" data-reveal="evidence">
     <div class="wrap">
       <hr class="section-rule">
       <div class="section-head">
         <h2 id="evidence-title">Evidence instead of scores</h2>
-        <p>Sourceline has no confidence score. A component has a status, a version set and the counts behind them. Solid marks are established; dashed marks need review.</p>
+        <p>Sourceline has no confidence score. A component has a status, a version set and the counts behind them.</p>
       </div>
       <div class="section-body split">
         <div>
+          <ul class="key r" role="list" aria-label="Key">
+            <li><span class="key__swatch key__swatch--dashed" aria-hidden="true"></span>Needs review</li>
+          </ul>
           <dl class="terms">
-            <div><dt>Present</dt><dd>The library passes the presence rule: its exact matches cover more than a tenth of its functions.</dd></div>
-            <div><dt><span class="flag">Similar</span></dt><dd>Too few functions match exactly for the presence rule, but far more of the binary's functions match the library exactly or closely than chance explains. The evidence is shown as a count, such as 188 of the binary's 1,530 functions.</dd></div>
-            <div><dt><span class="flag">Unconfirmed</span></dt><dd>A version was reported for a library that passed neither test. It is left out of an SBOM unless you include it.</dd></div>
-            <div><dt><span class="none">Not found</span></dt><dd>Not enough exact evidence. A build the corpus hasn't seen can leave no match, so this never means absent.</dd></div>
+            <div class="r"><dt class="status-present">Present</dt><dd>The library passes the presence rule: its exact matches cover more than a tenth of its functions.</dd></div>
+            <div class="r"><dt><span class="flag">Similar</span></dt><dd>Too few functions match exactly for the presence rule, but far more of the binary's functions match the library exactly or closely than chance explains. The evidence is shown as a count, such as 188 of the binary's 1,530 functions. A similar component is left out of an SBOM unless you include it.</dd></div>
+            <div class="r"><dt><span class="flag">Unconfirmed</span></dt><dd>A version was reported for a library that passed neither test. An unconfirmed component is left out of an SBOM unless you include it.</dd></div>
+            <div class="r"><dt><span class="none">Not found</span></dt><dd>Not enough exact evidence. A build the corpus hasn't seen can leave no match, so this never means absent.</dd></div>
           </dl>
           <dl class="terms terms--after">
-            <div><dt>Severity</dt><dd>
+            <div class="r"><dt>Severity</dt><dd>
               Filled segments carry the order, so it holds in grayscale and for color-blind readers.
               <span class="severity-scale">
                 <span class="sev"><span class="meter c" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Critical</span>
@@ -396,7 +399,7 @@
           </dl>
         </div>
 
-        <figure class="figure figure--tight">
+        <figure class="figure figure--tight r">
           <div class="frame">
             <div class="app" inert aria-hidden="true">
               <div class="app-page">
@@ -448,7 +451,7 @@
                   <table class="table">
                     <thead><tr><th>CVE</th><th>Severity</th><th>Applies to</th></tr></thead>
                     <tbody>
-                      <tr><td><span class="link mono">CVE-20XX-0001</span></td><td><span class="sev"><span class="meter h"><i></i><i></i><i></i><i></i></span>High</span></td><td class="applies"><span class="flag">Review</span> Only if <span class="mono">1.2.12</span></td></tr>
+                      <tr><td><span class="link mono">CVE-20XX-0001</span></td><td><span class="sev"><span class="meter h"><i></i><i></i><i></i><i></i></span>High</span></td><td class="applies"><span class="flag">Review</span> <span class="nb">Only if <span class="mono">1.2.12</span></span></td></tr>
                       <tr><td><span class="link mono">CVE-20XX-0002</span></td><td><span class="sev"><span class="meter h"><i></i><i></i><i></i><i></i></span>High</span></td><td class="applies">All versions</td></tr>
                     </tbody>
                   </table>

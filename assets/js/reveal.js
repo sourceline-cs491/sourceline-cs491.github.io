@@ -79,7 +79,8 @@
         tl.fromTo(pending, { opacity: 0 }, { opacity: 1, stagger: stagger / 4 }, reveal * 2);
         break;
       default:
-        // Export, Reports, Team and References: rows appear in reading order, nothing else.
+        // Evidence, Export, Reports, Team and References: rows appear in reading
+        // order, nothing else.
         tl.fromTo(items, { opacity: 0 }, { opacity: 1, stagger: stagger * 1.5 }, 0);
     }
     return tl;
