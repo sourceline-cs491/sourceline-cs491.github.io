@@ -673,26 +673,29 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <div class="about">
-      <a class="wordmark" href="/">Sourceline</a>
-      <p>A senior design project in the Department of Computer Engineering at Bilkent University, 2026–27.</p>
+    <div class="foot">
+      <div class="foot__col">
+        <div class="foot__head"><a class="wordmark" href="/">Sourceline</a></div>
+        <p class="foot__about">A senior design project in the Department of Computer Engineering at Bilkent University, 2026–27.</p>
+      </div>
+      <nav class="foot__col foot__col--sections" aria-labelledby="foot-sections">
+        <h2 class="foot__head foot__h" id="foot-sections">Sections</h2>
+        <ul class="foot__list" role="list">
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#evidence">Evidence</a></li>
+          <li><a href="#evaluation">Evaluation</a></li>
+          <li><a href="#reports">Reports</a></li>
+          <li><a href="#team">Team</a></li>
+        </ul>
+      </nav>
+      <nav class="foot__col" aria-labelledby="foot-elsewhere">
+        <h2 class="foot__head foot__h" id="foot-elsewhere">Elsewhere</h2>
+        <ul class="foot__list" role="list">
+          <li><a href="https://github.com/sourceline-cs491">GitHub organization <span class="foot__id">github.com/sourceline-cs491</span></a></li>
+          <li><a href="https://www.cs.bilkent.edu.tr/~cs4912/">CS491/492 course page <span class="foot__id">www.cs.bilkent.edu.tr/~cs4912</span></a></li>
+        </ul>
+      </nav>
     </div>
-    <nav aria-label="Project">
-      <h2>Project</h2>
-      <ul role="list">
-        <li><a href="#how">How it works</a></li>
-        <li><a href="#evaluation">Evaluation</a></li>
-        <li><a href="#reports">Reports</a></li>
-        <li><a href="#team">Team</a></li>
-      </ul>
-    </nav>
-    <nav aria-label="Elsewhere">
-      <h2>Elsewhere</h2>
-      <ul role="list">
-        <li><a href="https://github.com/sourceline-cs491">GitHub organization</a></li>
-        <li><a href="https://www.cs.bilkent.edu.tr/~cs4912/">CS491/492 course page</a></li>
-      </ul>
-    </nav>
   </div>
 </footer>
 </body>
