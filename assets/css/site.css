@@ -552,12 +552,21 @@ main:focus { outline: none; }
 
 /* Scope */
 
-.scope { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-7); }
-.scope h3 { font: var(--title-section); padding-bottom: var(--space-3); border-bottom: var(--stroke-hairline) solid var(--line-strong); }
-.scope ul { list-style: none; }
-.scope li { padding: var(--space-3) 0; font: var(--reading); border-bottom: var(--stroke-hairline) solid var(--line); color: var(--ink-secondary); }
-.scope li b { color: var(--ink); font-weight: 600; }
-@media (max-width: 760px) { .scope { grid-template-columns: 1fr; gap: var(--space-6); } }
+.scope { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-6); }
+.scope__head, .scope__list, .scope__row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; }
+.scope__head { padding-bottom: var(--space-3); border-bottom: var(--stroke-hairline) solid var(--line-strong); font: var(--text-small); font-weight: 600; color: var(--ink-secondary); }
+.scope__list { list-style: none; margin: 0; padding: 0; }
+.scope__row { padding: var(--space-4) 0; border-bottom: var(--stroke-hairline) solid var(--line); }
+.scope__dim { font: var(--reading); font-weight: 600; }
+.scope__yes, .scope__no { font: var(--reading); color: var(--ink-secondary); max-width: var(--mk-measure); }
+.scope .mono { white-space: nowrap; }
+@media (max-width: 760px) {
+  .scope { display: block; }
+  .scope__head { display: none; }
+  .scope__list { display: block; border-top: var(--stroke-hairline) solid var(--line-strong); }
+  .scope__row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+  .scope .scope__k { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; white-space: normal; display: block; font: var(--text-caption); color: var(--ink-secondary); }
+}
 
 /* Reports: the course documents on hairline rows, grouped by course. */
 

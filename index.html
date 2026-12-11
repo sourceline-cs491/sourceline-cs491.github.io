@@ -336,7 +336,7 @@
     </div>
   </section>
 
-  <section class="section" id="scope" aria-labelledby="scope-title">
+  <section class="section" id="scope" aria-labelledby="scope-title" data-reveal="scope">
     <div class="wrap">
       <hr class="section-rule">
       <div class="section-head">
@@ -344,26 +344,34 @@
         <p>Results hold for code built the way the corpus was built. A vendor image compiled with other settings can read “Not found” even when the library is there.</p>
       </div>
       <div class="section-body scope">
-        <div>
-          <h3>Supported</h3>
-          <ul role="list">
-            <li><b>Linux-based firmware</b>, as an image or as its extracted root filesystem</li>
-            <li><b>ELF files</b>, stripped or not; statically linked code is the main case</li>
-            <li><b>ARM32</b> little-endian and <b>MIPS32</b> big-endian</li>
-            <li><b>C libraries built with GCC and musl</b> at <span class="mono">-O0</span>, <span class="mono">-O2</span> and <span class="mono">-Os</span>, without LTO or hardening</li>
-            <li><b>The CS491 demo covers five libraries:</b> zlib, libexpat, libpng, mbedTLS and freetype</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Not supported</h3>
-          <ul role="list">
-            <li><b>Other architectures</b>, including x86, AArch64, big-endian ARM and little-endian MIPS</li>
-            <li><b>Other compilers and libcs</b>, LTO, and build settings the corpus hasn't seen</li>
-            <li><b>Libraries outside the corpus</b>, which can't be found at all</li>
-            <li><b>Encrypted images</b> that can't be unpacked</li>
-            <li><b>Run-time behavior</b>: the analysis is static only</li>
-          </ul>
-        </div>
+        <div class="scope__head" aria-hidden="true"><span></span><span>Supported</span><span>Not supported</span></div>
+        <ul class="scope__list" role="list">
+          <li class="scope__row r">
+            <h3 class="scope__dim">Firmware</h3>
+            <p class="scope__yes"><span class="scope__k visually-hidden">Supported<span class="visually-hidden">:</span> </span>Linux-based firmware, as an image or as its extracted root filesystem</p>
+            <p class="scope__no"><span class="scope__k visually-hidden">Not supported<span class="visually-hidden">:</span> </span>Encrypted images that can’t be unpacked</p>
+          </li>
+          <li class="scope__row r">
+            <h3 class="scope__dim">Binaries and analysis</h3>
+            <p class="scope__yes"><span class="scope__k visually-hidden">Supported<span class="visually-hidden">:</span> </span>ELF files, stripped or not; statically linked code is the main case</p>
+            <p class="scope__no"><span class="scope__k visually-hidden">Not supported<span class="visually-hidden">:</span> </span>Run-time behavior: the analysis is static only</p>
+          </li>
+          <li class="scope__row r">
+            <h3 class="scope__dim">Architecture</h3>
+            <p class="scope__yes"><span class="scope__k visually-hidden">Supported<span class="visually-hidden">:</span> </span>ARM32 <span class="nb">little-endian</span> and MIPS32 <span class="nb">big-endian</span></p>
+            <p class="scope__no"><span class="scope__k visually-hidden">Not supported<span class="visually-hidden">:</span> </span>Other architectures, including x86, AArch64, <span class="nb">big-endian</span> ARM and <span class="nb">little-endian</span> MIPS</p>
+          </li>
+          <li class="scope__row r">
+            <h3 class="scope__dim">Build</h3>
+            <p class="scope__yes"><span class="scope__k visually-hidden">Supported<span class="visually-hidden">:</span> </span>C libraries built with GCC and musl at <span class="mono">-O0</span>, <span class="mono">-O2</span> and <span class="mono">-Os</span>, without LTO or hardening</p>
+            <p class="scope__no"><span class="scope__k visually-hidden">Not supported<span class="visually-hidden">:</span> </span>Other compilers and libcs, LTO, and build settings the corpus hasn’t seen</p>
+          </li>
+          <li class="scope__row r">
+            <h3 class="scope__dim">Libraries</h3>
+            <p class="scope__yes"><span class="scope__k visually-hidden">Supported<span class="visually-hidden">:</span> </span>The five in the CS491 demo: zlib, libexpat, libpng, mbedTLS and freetype</p>
+            <p class="scope__no"><span class="scope__k visually-hidden">Not supported<span class="visually-hidden">:</span> </span>Libraries outside the corpus, which can’t be found at all</p>
+          </li>
+        </ul>
       </div>
     </div>
   </section>
