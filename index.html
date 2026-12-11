@@ -283,60 +283,56 @@
     </div>
   </section>
 
-  <section class="section" id="how" aria-labelledby="how-title">
+  <section class="section" id="how" aria-labelledby="how-title" data-reveal="flow">
     <div class="wrap">
       <hr class="section-rule">
       <div class="section-head">
         <h2 id="how-title">From firmware image to SBOM</h2>
-        <p>Each stage has an output you can check and a limit it states. The numbers come from the example in Figure 1.</p>
       </div>
-      <ol class="section-body pipeline" role="list">
-        <li>
-          <span class="n" aria-hidden="true">1</span>
-          <h3>Extract</h3>
-          <p class="what">Unpacks the firmware image and collects its ELF files.</p>
-          <dl>
-            <div><dt>In Figure 1</dt><dd>214 binaries from a SquashFS root filesystem</dd></div>
-            <div><dt>Limit</dt><dd>ELF files that aren't ARM32 or MIPS32 are skipped and listed with the reason; other files are counted.</dd></div>
-          </dl>
-        </li>
-        <li>
-          <span class="n" aria-hidden="true">2</span>
-          <h3>Recover functions</h3>
-          <p class="what">Disassembles each binary with Ghidra and finds function boundaries without symbols. Each function becomes a record of its masked instruction text, opcode n-grams, constants and control-flow counts.</p>
-          <dl>
-            <div><dt>In Figure 1</dt><dd>48,310 functions</dd></div>
-            <div><dt>Limit</dt><dd>In stripped code some function starts aren't found (nearly half of libexpat's on ARM32 at <span class="mono">-O2</span>), so fewer functions can match.</dd></div>
-          </dl>
-        </li>
-        <li>
-          <span class="n" aria-hidden="true">3</span>
-          <h3>Match</h3>
-          <p class="what">Looks each function up in a reference database built from the corpus: the team's own builds of each library release, compiled with GCC for ARM32 and MIPS32 at several optimization levels.</p>
-          <dl>
-            <div><dt>In Figure 1</dt><dd>zlib: 61 of 152 functions match exactly</dd></div>
-            <div><dt>Limit</dt><dd>A library or build setting missing from the corpus can't be matched.</dd></div>
-          </dl>
-        </li>
-        <li>
-          <span class="n" aria-hidden="true">4</span>
-          <h3>Identify</h3>
-          <p class="what">Gives each library a status from its exact matches, or from exact and close matches together, and keeps every version the matched code is consistent with.</p>
-          <dl>
-            <div><dt>In Figure 1</dt><dd>zlib <span class="mono">1.2.12, 1.2.13</span>, present</dd></div>
-            <div><dt>Limit</dt><dd>Releases that compile to identical code can't be told apart, so all of them are reported.</dd></div>
-          </dl>
-        </li>
-        <li>
-          <span class="n" aria-hidden="true">5</span>
-          <h3>Report</h3>
-          <p class="what">Maps each version set to CVEs from the National Vulnerability Database and writes a CycloneDX 1.6 SBOM.</p>
-          <dl>
-            <div><dt>In Figure 1</dt><dd>24 CVEs across 4 components</dd></div>
-            <div><dt>Limit</dt><dd>A library the vulnerability data doesn't cover reads “Not checked”, never 0 CVEs.</dd></div>
-          </dl>
-        </li>
-      </ol>
+      <div class="section-body">
+        <ul class="key r" role="list" aria-label="Key">
+          <li><span class="key__swatch" aria-hidden="true"></span>What the stage produces</li>
+          <li><span class="key__swatch key__swatch--dashed" aria-hidden="true"></span>What it can miss</li>
+        </ul>
+        <ol class="flow" role="list">
+          <li class="flow__line" aria-hidden="true"></li>
+          <li class="flow__step r">
+            <span class="flow__n" aria-hidden="true">1</span>
+            <h3 class="flow__name">Extract</h3>
+            <p class="flow__what">Unpacks the firmware image and collects the program files inside it.</p>
+            <p class="flow__out"><span class="visually-hidden">Produces: </span><code>/usr/sbin/uhttpd</code> <code>/lib/libz.so.1</code></p>
+            <p class="flow__limit"><span class="edge" aria-hidden="true"></span><span class="visually-hidden">Can miss: </span>ELF files that aren't ARM32 or MIPS32 are skipped and listed with the reason.</p>
+          </li>
+          <li class="flow__step r">
+            <span class="flow__n" aria-hidden="true">2</span>
+            <h3 class="flow__name">Recover functions</h3>
+            <p class="flow__what">Disassembles each program with Ghidra, finds its functions without symbols and fingerprints each one.</p>
+            <p class="flow__out"><span class="visually-hidden">Produces: </span><code>FUN_0040a1c4</code> <code>FUN_0040a3f0</code></p>
+            <p class="flow__limit"><span class="edge" aria-hidden="true"></span><span class="visually-hidden">Can miss: </span>Some function starts aren't found in stripped code (nearly half of libexpat's on ARM32 at <span class="mono">-O2</span>), so fewer functions can match.</p>
+          </li>
+          <li class="flow__step r">
+            <span class="flow__n" aria-hidden="true">3</span>
+            <h3 class="flow__name">Match</h3>
+            <p class="flow__what">Looks up each fingerprint among the team's own builds of every library release in the corpus.</p>
+            <p class="flow__out"><span class="visually-hidden">Produces: </span><code>FUN_0040a1c4</code> <span class="flow__is">is</span> <code>inflate_fast</code></p>
+            <p class="flow__limit"><span class="edge" aria-hidden="true"></span><span class="visually-hidden">Can miss: </span>A library or build setting missing from the corpus can't be matched.</p>
+          </li>
+          <li class="flow__step r">
+            <span class="flow__n" aria-hidden="true">4</span>
+            <h3 class="flow__name">Identify</h3>
+            <p class="flow__what">Gives each library a status and keeps every version its matched code is consistent with.</p>
+            <p class="flow__out"><span class="visually-hidden">Produces: </span><span class="flow__lib">zlib</span> <code>1.2.11, 1.2.12</code> <span class="flow__status">Present</span></p>
+            <p class="flow__limit"><span class="edge" aria-hidden="true"></span><span class="visually-hidden">Can miss: </span>Releases that compile to identical code can't be told apart, so all of them are reported.</p>
+          </li>
+          <li class="flow__step r">
+            <span class="flow__n" aria-hidden="true">5</span>
+            <h3 class="flow__name">Report</h3>
+            <p class="flow__what">Finds the known CVEs for each version set in the National Vulnerability Database and writes a CycloneDX SBOM.</p>
+            <p class="flow__out"><span class="visually-hidden">Produces: </span><code>CVE-20XX-0001</code> <code>sbom.cdx.json</code></p>
+            <p class="flow__limit"><span class="edge" aria-hidden="true"></span><span class="visually-hidden">Can miss: </span>A library the vulnerability data doesn't cover reads “Not checked”, never 0 CVEs.</p>
+          </li>
+        </ol>
+      </div>
     </div>
   </section>
 
@@ -467,72 +463,98 @@
     </div>
   </section>
 
-  <section class="section" id="output" aria-labelledby="output-title">
+  <section class="section" id="output" aria-labelledby="output-title" data-reveal="export">
     <div class="wrap">
       <hr class="section-rule">
       <div class="section-head">
         <h2 id="output-title">An SBOM in CycloneDX 1.6</h2>
-        <p>Exports are CycloneDX 1.6 files, in JSON or XML, so standard tools can read the components and their CVEs. When several versions can't be told apart, all of them are kept as properties instead of one being picked.</p>
+        <p>Exports are CycloneDX 1.6 files, in JSON or XML, so standard tools can read the components and their CVEs. When several versions can't be told apart, all of them are kept instead of one being picked.</p>
       </div>
-      <div class="section-body split">
-        <dl class="terms">
-          <div><dt>Firmware</dt><dd>The image's name, firmware version and SHA-256, with the analysis provenance.</dd></div>
-          <div><dt>Components</dt><dd>One per library, with its CPE, its status and each version of its set as a property.</dd></div>
-          <div><dt>Vulnerabilities</dt><dd>Each CVE from the NVD with its score, severity and vector, and every version of the set marked affected or unaffected.</dd></div>
-          <div><dt>Tools</dt><dd>When the identification service reports them, the version and repository of each tool that produced the result.</dd></div>
-          <div><dt>Left out</dt><dd>Similar and unconfirmed components, unless you choose to include them. The file still says which they are.</dd></div>
+      <div class="section-body export">
+        <dl class="fields">
+          <div class="r"><dt>Firmware<code>metadata.component</code></dt><dd>The image's name, firmware version and <span class="nb">SHA-256</span>, with the analysis provenance.</dd></div>
+          <div class="r"><dt>Components<code>components[]</code></dt><dd>One per library, with its CPE, its status and each version of its set as a property.</dd></div>
+          <div class="r"><dt>Vulnerabilities<code>vulnerabilities[]</code></dt><dd>Each CVE from the NVD with its CVSS score, severity and vector, and every version of the set marked affected or unaffected.</dd></div>
+          <div class="r"><dt>Tools<code>metadata.tools</code></dt><dd>When the identification service reports them, the version and repository of each tool that produced the result.</dd></div>
+          <div class="r"><dt>Left out<span class="fields__flags"><span class="flag">Similar</span><span class="flag">Unconfirmed</span></span></dt><dd>Similar and unconfirmed components, unless you choose to include them. An included one keeps its status in the file.</dd></div>
         </dl>
-        <figure class="figure figure--tight">
+        <figure class="figure figure--tight export__figure">
           <div class="code">
-            <div class="code-bar"><span>components[1]</span><button class="btn btn--quiet copy-btn" type="button" data-copy="sbom-sample"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"/></svg><span>Copy JSON</span></button><span class="visually-hidden" role="status" aria-live="polite"></span></div>
-<pre id="sbom-sample"><code>{
-  <span class="k">"type"</span>: "library",
-  <span class="k">"bom-ref"</span>: "c-zlib",
-  <span class="k">"name"</span>: "zlib",
-  <span class="k">"description"</span>: "One of versions 1.2.12, 1.2.13; the binary's code does not tell them apart.",
-  <span class="k">"cpe"</span>: "cpe:2.3:a:zlib:zlib:*:*:*:*:*:*:*:*",
-  <span class="k">"properties"</span>: [
-    { <span class="k">"name"</span>: "sourceline:versionSet", <span class="k">"value"</span>: "1.2.12" },
-    { <span class="k">"name"</span>: "sourceline:versionSet", <span class="k">"value"</span>: "1.2.13" },
-    { <span class="k">"name"</span>: "sourceline:status", <span class="k">"value"</span>: "present" },
-    { <span class="k">"name"</span>: "sourceline:cpe", <span class="k">"value"</span>: "zlib:zlib" },
-    { <span class="k">"name"</span>: "sourceline:vulnerabilities", <span class="k">"value"</span>: "checked" }
-  ]
-}</code></pre>
+            <div class="code-bar"><span>components[0]</span><button class="btn btn--quiet copy-btn" type="button" data-copy="sbom-component"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"/></svg><span>Copy JSON</span></button><span class="visually-hidden" role="status" aria-live="polite"></span></div>
+<pre class="lines" id="sbom-component"><code><span class="ln">{</span>
+<span class="ln">  <span class="k">"type"</span>: "library",</span>
+<span class="ln">  <span class="k">"bom-ref"</span>: "c-zlib",</span>
+<span class="ln">  <span class="k">"name"</span>: "zlib",</span>
+<span class="ln">  <span class="k">"description"</span>: "One of versions 1.2.11, 1.2.12; the binary's code does not tell them apart.",</span>
+<span class="ln">  <span class="k">"cpe"</span>: "cpe:2.3:a:zlib:zlib:*:*:*:*:*:*:*:*",</span>
+<span class="ln">  <span class="k">"properties"</span>: [</span>
+<span class="ln">    { <span class="k">"name"</span>: "sourceline:versionSet", <span class="k">"value"</span>: "1.2.11" },</span>
+<span class="ln">    { <span class="k">"name"</span>: "sourceline:versionSet", <span class="k">"value"</span>: "1.2.12" },</span>
+<span class="ln">    { <span class="k">"name"</span>: "sourceline:status", <span class="k">"value"</span>: "present" }</span>
+<span class="ln">  ]</span>
+<span class="ln">}</span></code></pre>
           </div>
-          <figcaption><b>Figure 3</b><span>The zlib component from the example analysis's CycloneDX JSON. A set of one version would also fill <span class="mono">version</span>.</span></figcaption>
+          <div class="code">
+            <div class="code-bar"><span>vulnerabilities[0]</span><button class="btn btn--quiet copy-btn" type="button" data-copy="sbom-vulnerability"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"/></svg><span>Copy JSON</span></button><span class="visually-hidden" role="status" aria-live="polite"></span></div>
+<pre class="lines" id="sbom-vulnerability"><code><span class="ln">{</span>
+<span class="ln">  <span class="k">"id"</span>: "CVE-20XX-0001",</span>
+<span class="ln">  <span class="k">"source"</span>: { <span class="k">"name"</span>: "NVD" },</span>
+<span class="ln">  <span class="k">"ratings"</span>: [{ <span class="k">"severity"</span>: "high", <span class="k">"method"</span>: "CVSSv31" }],</span>
+<span class="ln">  <span class="k">"affects"</span>: [{</span>
+<span class="ln">    <span class="k">"ref"</span>: "c-zlib",</span>
+<span class="ln">    <span class="k">"versions"</span>: [</span>
+<span class="ln">      { <span class="k">"version"</span>: "1.2.11", <span class="k">"status"</span>: "unaffected" },</span>
+<span class="ln">      { <span class="k">"version"</span>: "1.2.12", <span class="k">"status"</span>: "affected" }</span>
+<span class="ln">    ]</span>
+<span class="ln">  }]</span>
+<span class="ln">}</span></code></pre>
+          </div>
+          <figcaption><b>Figure 3</b><span>The zlib component and one of its CVEs, as the example at the top of the page would export them. Both versions are kept, and the CVE marks <span class="mono">1.2.12</span> affected and <span class="mono">1.2.11</span> unaffected: the file's form of “Only if <span class="mono">1.2.12</span>”. CVE IDs are placeholders.</span></figcaption>
         </figure>
       </div>
     </div>
   </section>
 
-  <section class="section" id="evaluation" aria-labelledby="evaluation-title">
+  <section class="section" id="evaluation" aria-labelledby="evaluation-title" data-reveal="bench">
     <div class="wrap">
       <hr class="section-rule">
       <div class="section-head">
         <h2 id="evaluation-title">How accuracy will be measured</h2>
         <p>Sourceline will report its results on test binaries with known contents, for every build configuration, including the ones where it does worst.</p>
       </div>
-      <div class="section-body split">
-        <dl class="method">
-          <div><dt>Question</dt><dd>How often is the true library version inside the reported version set?</dd></div>
-          <div><dt>Test set</dt><dd>Statically linked driver programs, one per library version and build configuration. They link the same library code as the corpus, so they test configurations the corpus has seen.</dd></div>
-          <div><dt>Ground truth</dt><dd>The exact library version each test binary was built with.</dd></div>
-          <div><dt>Metrics</dt><dd><b>Containment:</b> the true version is in the reported set. <b>Exact set:</b> the set is exactly the versions identical in that binary. <b>Mean set size:</b> versions per reported set. <b>Ceiling:</b> the best value the test set allows.</dd></div>
-        </dl>
-        <div class="table-frame" tabindex="0" role="region" aria-labelledby="results-caption">
-          <table class="table">
-            <caption id="results-caption">Results by build configuration</caption>
-            <thead><tr><th scope="col">Architecture</th><th scope="col">Build</th><th scope="col">Results</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">MIPS32</th><td class="mono">gcc -O0</td><td class="muted">Not measured yet</td></tr>
-              <tr><th scope="row">MIPS32</th><td class="mono">gcc -O2</td><td class="muted">Not measured yet</td></tr>
-              <tr><th scope="row">MIPS32</th><td class="mono">gcc -Os</td><td class="muted">Not measured yet</td></tr>
-              <tr><th scope="row">ARM32</th><td class="mono">gcc -O0</td><td class="muted">Not measured yet</td></tr>
-              <tr><th scope="row">ARM32</th><td class="mono">gcc -O2</td><td class="muted">Not measured yet</td></tr>
-              <tr><th scope="row">ARM32</th><td class="mono">gcc -Os</td><td class="muted">Not measured yet</td></tr>
-            </tbody>
-          </table>
+      <div class="section-body bench">
+        <div class="bench__method">
+          <dl class="defs">
+            <div class="r"><dt>Question</dt><dd>How often is the true library version inside the reported version set?</dd></div>
+            <div class="r"><dt>Test set</dt><dd>Statically linked driver programs, one per library version and build configuration. They link the same library code as the corpus, so they test configurations the corpus has seen.</dd></div>
+            <div class="r"><dt>Ground truth</dt><dd>The exact library version each test binary was built with.</dd></div>
+          </dl>
+          <h3 class="bench__h">Metrics</h3>
+          <dl class="defs">
+            <div class="r"><dt>Containment</dt><dd>The true version is in the reported set.</dd></div>
+            <div class="r"><dt>Exact set</dt><dd>The set is exactly the versions identical in that binary.</dd></div>
+            <div class="r"><dt>Mean set size</dt><dd>Versions per reported set.</dd></div>
+            <div class="r"><dt>Ceiling</dt><dd>The best value the test set allows.</dd></div>
+          </dl>
+        </div>
+        <div class="bench__results">
+          <ul class="key r" role="list" aria-label="Key">
+            <li><span class="key__swatch key__swatch--dashed" aria-hidden="true"></span>Not measured yet</li>
+          </ul>
+          <div class="table-frame" tabindex="0" role="region" aria-labelledby="results-caption">
+            <table class="table bench__table">
+              <caption id="results-caption">Results by build configuration</caption>
+              <thead><tr><th scope="col">Architecture</th><th scope="col">Build</th><th scope="col" class="num">Containment</th><th scope="col" class="num">Exact set</th><th scope="col" class="num">Mean set size</th><th scope="col" class="num">Ceiling</th></tr></thead>
+              <tbody>
+              <tr class="r"><th scope="row">MIPS32</th><td class="mono">gcc -O0</td><td class="num"><span class="pending" aria-hidden="true"></span><span class="visually-hidden">Not measured yet</span></td><td class="num"><span class="pending" aria-hidden="true"></span><span class="visually-hidden">Not measured yet</span></td><td class="num"><span class="pending" aria-hidden="true"></span><span class="visually-hidden">Not measured yet</span></td><td class="num"><span class="pending" aria-hidden="true"></span><span class="visually-hidden">Not measured yet</span></td></tr>
+              <tr class="r"><th scope="row">MIPS32</th><td class="mono">gcc -O2</td><td class="num"><span class="pending" aria-hidden="true"></span><span class="visually-hidden">Not measured yet</span></td><td class="num"><span class="pending" aria-hidden="true"></span><span class="visually-hidden">Not measured yet</span></td><td class="num"><span class="pending" aria-hidden="true"></span><span class="visually-hidden">Not measured yet</span></td><td class="num"><span class="pending" aria-hidden="true"></span><span class="visually-hidden">Not measured yet</span></td></tr>
+              <tr class="r"><th scope="row">MIPS32</th><td class="mono">gcc -Os</td><td class="num"><span class="pending" aria-hidden="true"></span><span class="visually-hidden">Not measured yet</span></td><td class="num"><span class="pending" aria-hidden="true"></span><span class="visually-hidden">Not measured yet</span></td><td class="num"><span class="pending" aria-hidden="true"></span><span class="visually-hidden">Not measured yet</span></td><td class="num"><span class="pending" aria-hidden="true"></span><span class="visually-hidden">Not measured yet</span></td></tr>
+              <tr class="r"><th scope="row">ARM32</th><td class="mono">gcc -O0</td><td class="num"><span class="pending" aria-hidden="true"></span><span class="visually-hidden">Not measured yet</span></td><td class="num"><span class="pending" aria-hidden="true"></span><span class="visually-hidden">Not measured yet</span></td><td class="num"><span class="pending" aria-hidden="true"></span><span class="visually-hidden">Not measured yet</span></td><td class="num"><span class="pending" aria-hidden="true"></span><span class="visually-hidden">Not measured yet</span></td></tr>
+              <tr class="r"><th scope="row">ARM32</th><td class="mono">gcc -O2</td><td class="num"><span class="pending" aria-hidden="true"></span><span class="visually-hidden">Not measured yet</span></td><td class="num"><span class="pending" aria-hidden="true"></span><span class="visually-hidden">Not measured yet</span></td><td class="num"><span class="pending" aria-hidden="true"></span><span class="visually-hidden">Not measured yet</span></td><td class="num"><span class="pending" aria-hidden="true"></span><span class="visually-hidden">Not measured yet</span></td></tr>
+              <tr class="r"><th scope="row">ARM32</th><td class="mono">gcc -Os</td><td class="num"><span class="pending" aria-hidden="true"></span><span class="visually-hidden">Not measured yet</span></td><td class="num"><span class="pending" aria-hidden="true"></span><span class="visually-hidden">Not measured yet</span></td><td class="num"><span class="pending" aria-hidden="true"></span><span class="visually-hidden">Not measured yet</span></td><td class="num"><span class="pending" aria-hidden="true"></span><span class="visually-hidden">Not measured yet</span></td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </div>
@@ -561,27 +583,25 @@
     </div>
   </section>
 
-  <section class="section" id="team" aria-labelledby="team-title">
+  <section class="section" id="team" aria-labelledby="team-title" data-reveal="team">
     <div class="wrap">
       <hr class="section-rule">
       <div class="section-head">
         <h2 id="team-title">Team</h2>
       </div>
-      <div class="section-body">
-        <ul class="people" role="list">
-          <li>Alperen Kalyoncu</li>
-          <li>Arda Selim Arslan</li>
-          <li>Deniz Can Yoldaş</li>
-          <li>Emre Altuner</li>
-          <li>Rıfat Arifoğlu</li>
+      <div class="section-body crew">
+        <ul class="crew__grid" role="list">
+          <li class="r">Alperen Kalyoncu</li>
+          <li class="r">Arda Selim Arslan</li>
+          <li class="r">Deniz Can Yoldaş</li>
+          <li class="r">Emre Altuner</li>
+          <li class="r">Rıfat Arifoğlu</li>
         </ul>
-        <div class="supervision">
-          <h3>Supervision</h3>
-          <ul class="people" role="list">
-            <li>Abdullah Talayhan<span class="role">Supervisor</span></li>
-            <li>Muhammed Ali Yurdagül<span class="role">Innovation expert</span></li>
-          </ul>
-        </div>
+        <h3 class="crew__h">Supervision</h3>
+        <ul class="crew__grid" role="list">
+          <li class="r">Abdullah Talayhan<span class="crew__role">Supervisor</span></li>
+          <li class="r">Muhammed Ali Yurdagül<span class="crew__role">Innovation expert</span></li>
+        </ul>
       </div>
     </div>
   </section>

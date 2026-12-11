@@ -47,6 +47,7 @@ main:focus { outline: none; }
 }
 
 .mono { font-family: var(--font-mono); font-size: 0.9em; }
+.nb { white-space: nowrap; }
 .num { font-variant-numeric: tabular-nums; text-align: right; }
 .ic { width: 16px; height: 16px; fill: currentColor; flex-shrink: 0; }
 
@@ -307,26 +308,74 @@ main:focus { outline: none; }
   .columns > div + div { border-top: var(--stroke-hairline) solid var(--line); }
 }
 
-/* Pipeline */
+/* Shared by the rebuilt sections: a key at the point of doubt, and the
+   dashed edge that draws in around anything the reader should not take as
+   established. */
 
-.pipeline { list-style: none; border-top: var(--stroke-hairline) solid var(--line-strong); }
-.pipeline > li {
-  display: grid;
-  grid-template-columns: 56px minmax(0, 1.1fr) minmax(0, 1.4fr) minmax(0, 1.2fr);
-  gap: var(--space-5);
-  padding: var(--space-5) 0;
+.key {
+  list-style: none; margin: 0 0 var(--space-5); padding: 0;
+  display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5);
+  font: var(--text-small); color: var(--ink-secondary);
+}
+.key li { display: inline-flex; align-items: center; gap: var(--space-2); }
+.key__swatch {
+  display: block; width: var(--space-5); height: var(--space-4);
+  border: var(--stroke-hairline) solid var(--line-strong); border-radius: var(--radius-control);
+}
+.key__swatch--dashed { border: var(--stroke-uncertain) dashed var(--line-uncertain); }
+.edge {
+  position: absolute; inset: 0; pointer-events: none;
+  border: var(--stroke-uncertain) dashed var(--line-uncertain); border-radius: var(--radius-control);
+}
+
+/* How it works: five stages on a hairline grid. Rows line up across the
+   stages, so outputs sit beside outputs and limits beside limits. */
+
+.flow {
+  list-style: none; margin: 0; padding: 0; position: relative;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(5, auto);
   border-bottom: var(--stroke-hairline) solid var(--line);
 }
-.pipeline .n { font: var(--title-section); color: var(--ink-muted); font-variant-numeric: tabular-nums; }
-.pipeline h3 { font: var(--title-section); }
-.pipeline .what { color: var(--ink-secondary); }
-.pipeline dl { display: flex; flex-direction: column; gap: var(--space-3); }
-.pipeline dt { font: var(--text-caption); color: var(--ink-secondary); }
-.pipeline dd { font: var(--reading); margin-top: 2px; }
+.flow__line {
+  position: absolute; top: 0; left: 0; right: 0;
+  border-top: var(--stroke-hairline) solid var(--line-strong);
+  transform-origin: left center;
+}
+.flow__step {
+  display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: var(--space-3);
+  padding: var(--space-5) var(--space-4) var(--space-5);
+  border-left: var(--stroke-hairline) solid var(--line);
+}
+.flow__step:nth-child(2) { border-left: 0; padding-left: 0; }
+.flow__n { font: var(--title-section); color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.flow__name { font: var(--title-section); }
+.flow__what { font: var(--reading); }
+.flow__out {
+  display: flex; flex-wrap: wrap; align-content: start; align-items: baseline; gap: var(--space-1) var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: var(--stroke-hairline) solid var(--line-strong); border-radius: var(--radius-control);
+  font: var(--text-body);
+}
+.flow__out code { font: var(--id-body); overflow-wrap: anywhere; }
+.flow__limit .mono { white-space: nowrap; }
+.flow__is { color: var(--ink-secondary); }
+.flow__lib { font-weight: 600; }
+.flow__limit {
+  position: relative; padding: var(--space-2) var(--space-3);
+  font: var(--text-small); color: var(--ink);
+}
 
-@media (max-width: 960px) {
-  .pipeline > li { grid-template-columns: 40px minmax(0, 1fr); row-gap: var(--space-3); }
-  .pipeline > li > :nth-child(n+3) { grid-column: 2; }
+@media (max-width: 1000px) {
+  .flow { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .flow__step, .flow__step:nth-child(2) {
+    grid-row: auto; grid-template-rows: none;
+    grid-template-columns: var(--space-6) minmax(0, 1fr); column-gap: var(--space-3);
+    padding: var(--space-5) 0; border-left: 0;
+  }
+  .flow__step + .flow__step { border-top: var(--stroke-hairline) solid var(--line); }
+  .flow__step > :not(.flow__n) { grid-column: 2; }
+  .flow__n { grid-row: 1; }
+  .flow__out, .flow__limit { max-width: var(--mk-measure); }
 }
 
 /* Evidence: statuses */
@@ -390,17 +439,63 @@ main:focus { outline: none; }
 .copy-btn { min-height: var(--control); padding: 0 var(--space-3); font: var(--text-small); }
 .copy-btn .ic { width: 16px; height: 16px; }
 
-/* Evaluation */
+/* Export: what the file holds, and two excerpts with line numbers. */
 
-.method { border-top: var(--stroke-hairline) solid var(--line-strong); }
-.method > div {
-  display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: var(--space-4);
+.export { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-7); align-items: start; }
+@media (max-width: 1000px) { .export { grid-template-columns: minmax(0, 1fr); } }
+.fields { margin: 0; border-top: var(--stroke-hairline) solid var(--line-strong); }
+.fields > div {
+  display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: var(--space-4);
   padding: var(--space-4) 0; border-bottom: var(--stroke-hairline) solid var(--line);
 }
-.method dt { font: var(--reading); font-weight: 600; }
-.method dd { color: var(--ink-secondary); font: var(--reading); }
-.method dd b { color: var(--ink); font-weight: 600; }
-@media (max-width: 520px) { .method > div { grid-template-columns: 1fr; gap: var(--space-1); } }
+.fields dt { display: grid; gap: var(--space-1); align-content: start; font: var(--reading); font-weight: 600; }
+.fields dt code { font: var(--id-provenance); color: var(--ink-muted); }
+.fields__flags { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.fields dd { font: var(--reading); color: var(--ink-secondary); }
+@media (max-width: 520px) { .fields > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); } }
+.export__figure { display: grid; gap: var(--space-4); }
+.export__figure figcaption { margin-top: 0; }
+
+/* Line numbers sit in a hairline gutter; a wrapped line hangs 2ch in, so
+   every line of JSON still starts on its own edge. */
+.code pre.lines { counter-reset: line; padding-left: 0; white-space: normal; }
+.lines .ln {
+  display: block; position: relative; white-space: pre-wrap; overflow-wrap: anywhere;
+  padding-left: calc(2ch + var(--space-3) + var(--space-3) + var(--space-3) + 2ch);
+  text-indent: -2ch;
+}
+.lines .ln::before {
+  counter-increment: line; content: counter(line);
+  position: absolute; top: 0; bottom: 0; left: 0;
+  width: calc(2ch + var(--space-3) + var(--space-3)); padding-right: var(--space-3);
+  text-indent: 0; text-align: right; color: var(--ink-muted);
+  border-right: var(--stroke-hairline) solid var(--line);
+  user-select: none;
+}
+
+/* Benchmark: the method beside an empty results grid. Every cell is drawn
+   dashed until it is measured. */
+
+.bench { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-7); align-items: start; }
+@media (max-width: 1000px) { .bench { grid-template-columns: minmax(0, 1fr); } }
+.defs { margin: 0; border-top: var(--stroke-hairline) solid var(--line-strong); }
+.defs > div {
+  display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); gap: var(--space-4);
+  padding: var(--space-4) 0; border-bottom: var(--stroke-hairline) solid var(--line);
+}
+.defs dt { font: var(--reading); font-weight: 600; }
+.defs dd { font: var(--reading); color: var(--ink-secondary); }
+@media (max-width: 520px) { .defs > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); } }
+.bench__h { font: var(--title-section); margin: var(--space-6) 0 var(--space-3); }
+.bench__table th:first-child { position: sticky; left: 0; z-index: 2; background: var(--surface); }
+.bench__table thead th:first-child { z-index: 3; }
+.bench__table td.num { width: 1%; }
+.bench__table td.mono { white-space: nowrap; }
+.pending {
+  display: inline-block; vertical-align: middle;
+  width: calc(4 * var(--space-4)); height: var(--space-4);
+  border: var(--stroke-uncertain) dashed var(--line-uncertain); border-radius: var(--radius-mark);
+}
 
 /* Tables */
 
@@ -453,13 +548,23 @@ main:focus { outline: none; }
 .scope li b { color: var(--ink); font-weight: 600; }
 @media (max-width: 760px) { .scope { grid-template-columns: 1fr; gap: var(--space-6); } }
 
-/* Team */
+/* Team: names on a hairline grid. */
 
-.people { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); border-top: var(--stroke-hairline) solid var(--line-strong); }
-.people li { padding: var(--space-4) var(--space-4) var(--space-4) 0; border-bottom: var(--stroke-hairline) solid var(--line); font: var(--title-panel); }
-.people .role { display: block; font: var(--text-small); color: var(--ink-secondary); margin-top: 2px; }
-.supervision { margin-top: var(--space-6); }
-.supervision h3 { font: var(--title-section); margin-bottom: var(--space-3); }
+.crew__grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
+  border-top: var(--stroke-hairline) solid var(--line-strong);
+  border-left: var(--stroke-hairline) solid var(--line);
+}
+.crew__grid li {
+  display: grid; gap: 2px; align-content: start;
+  padding: var(--space-4);
+  border-right: var(--stroke-hairline) solid var(--line);
+  border-bottom: var(--stroke-hairline) solid var(--line);
+  font: var(--title-panel);
+}
+.crew__role { font: var(--text-small); color: var(--ink-secondary); }
+.crew__h { font: var(--title-section); margin: var(--space-6) 0 var(--space-3); }
 
 /* References */
 
@@ -487,7 +592,12 @@ main:focus { outline: none; }
 .notfound p { color: var(--ink-secondary); margin-top: var(--space-3); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .btn, .site-nav a, a { transition: color 120ms ease, background-color 120ms ease, border-color 120ms ease; }
+  .btn, .site-nav a, a { transition: color var(--mk-dur-state) var(--mk-ease), background-color var(--mk-dur-state) var(--mk-ease), border-color var(--mk-dur-state) var(--mk-ease); }
+}
+
+/* Section reveals: hidden only until their section plays, on screen only. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .js [data-reveal]:not(.is-done) :is(.r, .flow__line, .edge, .pending) { opacity: 0; }
 }
 
 @media print {
