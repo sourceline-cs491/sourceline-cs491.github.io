@@ -300,24 +300,30 @@ main:focus { outline: none; }
 .section-body { margin-top: var(--space-7); }
 
 
-/* Comparison columns */
+/* Why: three ways to list what firmware contains, on the same hairline grid
+   as How it works. Rows line up across the columns, so inputs sit beside
+   inputs and limits beside limits. */
 
-.columns {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+.ways {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, auto);
   border-top: var(--stroke-hairline) solid var(--line-strong);
+  border-bottom: var(--stroke-hairline) solid var(--line);
 }
-.columns > div { padding: var(--space-5) var(--space-5) 0 0; }
-.columns > div + div { padding-left: var(--space-5); border-left: var(--stroke-hairline) solid var(--line); }
-.columns h3 { font: var(--title-section); }
-.columns p { color: var(--ink-secondary); margin-top: var(--space-2); }
-.columns .limit b { font: var(--text-small); }
-.columns .limit { margin-top: var(--space-4); padding-top: var(--space-3); border-top: var(--stroke-hairline) solid var(--line); font: var(--text-small); }
-.columns .limit b { display: block; color: var(--ink); font-weight: 600; margin-bottom: 2px; }
+.ways__item {
+  display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: var(--space-3);
+  padding: var(--space-5) var(--space-4);
+  border-left: var(--stroke-hairline) solid var(--line);
+}
+.ways__item:first-child { border-left: 0; padding-left: 0; }
+.ways__item:last-child { padding-right: 0; }
+.ways__name { font: var(--title-section); }
 
-@media (max-width: 820px) {
-  .columns { grid-template-columns: 1fr; }
-  .columns > div, .columns > div + div { padding: var(--space-5) 0; border-left: 0; }
-  .columns > div + div { border-top: var(--stroke-hairline) solid var(--line); }
+@media (max-width: 1000px) {
+  .ways { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .ways__item, .ways__item:first-child, .ways__item:last-child { grid-row: auto; grid-template-rows: none; padding: var(--space-5) 0; border-left: 0; }
+  .ways__item + .ways__item { border-top: var(--stroke-hairline) solid var(--line); }
+  .ways__what, .ways__reads, .ways__limit { max-width: var(--mk-measure); }
 }
 
 /* Shared by the rebuilt sections: a key at the point of doubt, and the
@@ -361,18 +367,20 @@ main:focus { outline: none; }
 .flow__step:nth-child(2) { border-left: 0; padding-left: 0; }
 .flow__n { font: var(--title-section); color: var(--ink-muted); font-variant-numeric: tabular-nums; }
 .flow__name { font: var(--title-section); }
-.flow__what { font: var(--reading); }
-.flow__out {
+.flow__what, .ways__what { font: var(--reading); }
+.flow__out, .ways__reads {
   display: flex; flex-wrap: wrap; align-content: start; align-items: baseline; gap: var(--space-1) var(--space-2);
   padding: var(--space-2) var(--space-3);
   border: var(--stroke-hairline) solid var(--line-strong); border-radius: var(--radius-control);
   font: var(--text-body);
 }
-.flow__out code { font: var(--id-body); overflow-wrap: anywhere; }
+.flow__out code, .ways__reads code { font: var(--id-body); overflow-wrap: anywhere; }
+.ways__reads code { text-wrap: balance; }
+.ways__limit { text-wrap: pretty; }
 .flow__limit .mono { white-space: nowrap; }
 .flow__is { color: var(--ink-secondary); }
 .flow__lib { font-weight: 600; }
-.flow__limit {
+.flow__limit, .ways__limit {
   position: relative; padding: var(--space-2) var(--space-3);
   font: var(--text-small); color: var(--ink);
 }

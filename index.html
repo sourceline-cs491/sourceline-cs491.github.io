@@ -256,29 +256,38 @@
     </div>
   </section>
 
-  <section class="section" id="why" aria-labelledby="why-title">
+  <section class="section" id="why" aria-labelledby="why-title" data-reveal="ways">
     <div class="wrap">
       <hr class="section-rule">
       <div class="section-head">
         <h2 id="why-title">Firmware ships without a parts list</h2>
         <p>Routers, cameras and other embedded devices run firmware built from open-source libraries. Vendors rarely say which ones, or which versions. When a new CVE is published, the people who run those devices can't tell whether they are affected.</p>
       </div>
-      <div class="section-body columns">
-        <div>
-          <h3>Source composition analysis</h3>
-          <p>Reads manifests, lock files or source code to list a project's dependencies.</p>
-          <p class="limit"><b>Where it stops</b>It needs the source. A shipped firmware image has none.</p>
-        </div>
-        <div>
-          <h3>Version strings</h3>
-          <p>Searches the binary for text such as a library name followed by a version number.</p>
-          <p class="limit"><b>Where it stops</b>Stripped, statically linked code often carries no such string, and a string found is a claim, not proof of the code compiled in.</p>
-        </div>
-        <div>
-          <h3>Sourceline</h3>
-          <p>Compares the functions in the stripped binary with the team's own builds of each library release in its corpus.</p>
-          <p class="limit"><b>Where it stops</b>It finds only libraries and build settings in its corpus, and reports a set of versions when releases compile to the same code.</p>
-        </div>
+      <div class="section-body">
+        <ul class="key r" role="list" aria-label="Key">
+          <li><span class="key__swatch" aria-hidden="true"></span>What it reads</li>
+          <li><span class="key__swatch key__swatch--dashed" aria-hidden="true"></span>Where it stops</li>
+        </ul>
+        <ul class="ways" role="list">
+          <li class="ways__item r">
+            <h3 class="ways__name">Source composition analysis</h3>
+            <p class="ways__what">Reads manifests, lock files or source code to list a project's dependencies.</p>
+            <p class="ways__reads"><span class="visually-hidden">Reads: </span><code>conanfile.txt</code> <code>vcpkg.json</code></p>
+            <p class="ways__limit"><span class="edge" aria-hidden="true"></span><span class="visually-hidden">Where it stops: </span>It needs the source. A shipped firmware image has none.</p>
+          </li>
+          <li class="ways__item r">
+            <h3 class="ways__name">Version strings</h3>
+            <p class="ways__what">Searches the binary for text such as a library name followed by a version number.</p>
+            <p class="ways__reads"><span class="visually-hidden">Reads: </span><code>inflate 1.2.12 Copyright 1995-2022 Mark Adler</code> <span class="flow__is">from</span> <span class="flow__lib">zlib</span></p>
+            <p class="ways__limit"><span class="edge" aria-hidden="true"></span><span class="visually-hidden">Where it stops: </span>Stripped, statically linked code often carries no such string, and a string found is a claim, not proof of the code compiled in.</p>
+          </li>
+          <li class="ways__item r">
+            <h3 class="ways__name">Sourceline</h3>
+            <p class="ways__what">Compares the functions in the stripped binary with the team's own builds of each library release in its corpus.</p>
+            <p class="ways__reads"><span class="visually-hidden">Reads: </span><code>/usr/sbin/uhttpd</code></p>
+            <p class="ways__limit"><span class="edge" aria-hidden="true"></span><span class="visually-hidden">Where it stops: </span>It finds only libraries and build settings in its corpus, and reports a set of versions when releases compile to the same code.</p>
+          </li>
+        </ul>
       </div>
     </div>
   </section>

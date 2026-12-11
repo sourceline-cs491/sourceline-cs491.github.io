@@ -74,6 +74,11 @@
         tl.fromTo(items, { opacity: 0 }, { opacity: 1, stagger: stagger * 4 }, 0.1);
         tl.fromTo(edges, { opacity: 1, clipPath: draw.clipPath }, { clipPath: drawn.clipPath, stagger: stagger * 2 }, reveal * 3);
         break;
+      case 'ways':
+        // The three ways appear side by side, then their limits draw in.
+        tl.fromTo(items, { opacity: 0 }, { opacity: 1, stagger: stagger * 2 }, 0);
+        tl.fromTo(edges, { opacity: 1, clipPath: draw.clipPath }, { clipPath: drawn.clipPath, stagger: stagger * 2 }, reveal * 2);
+        break;
       case 'bench':
         tl.fromTo(items, { opacity: 0 }, { opacity: 1, stagger: stagger }, 0);
         tl.fromTo(pending, { opacity: 0 }, { opacity: 1, stagger: stagger / 4 }, reveal * 2);
