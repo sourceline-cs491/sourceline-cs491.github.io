@@ -1,13 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found: Sourceline</title>
 <meta name="robots" content="noindex">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#121417">
 
 
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -19,13 +18,13 @@
   (function () {
     try {
       var t = localStorage.getItem('theme');
-      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      if (t !== 'light' && t !== 'dark') t = 'dark';
       document.documentElement.setAttribute('data-theme', t);
     } catch (e) {}
     document.documentElement.classList.add('js');
   })();
 </script>
-<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/marketing-tokens.css">
 <link rel="stylesheet" href="/assets/css/site.css">
 <script src="/assets/js/site.js" defer></script>
 
@@ -37,11 +36,11 @@
   <div class="wrap">
     <a class="wordmark" href="/">Sourceline</a>
     <nav class="site-nav" aria-label="Main">
-      <a href="/#how">How it works</a>
-      <a href="/#evidence">Evidence</a>
-      <a href="/#evaluation">Evaluation</a>
-      <a href="/#reports">Reports</a>
-      <a href="/#team">Team</a>
+      <a href="/#how" data-label="How it works">How it works</a>
+      <a href="/#evidence" data-label="Evidence">Evidence</a>
+      <a href="/#evaluation" data-label="Evaluation">Evaluation</a>
+      <a href="/#reports" data-label="Reports">Reports</a>
+      <a href="/#team" data-label="Team">Team</a>
     </nav>
     <div class="header-end">
       <button class="btn btn--quiet theme-toggle" type="button" aria-label="Switch to dark theme">
@@ -62,26 +61,29 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <div class="about">
-      <a class="wordmark" href="/">Sourceline</a>
-      <p>A senior design project in the Department of Computer Engineering at Bilkent University, 2026–27.</p>
+    <div class="foot">
+      <div class="foot__col">
+        <div class="foot__head"><a class="wordmark" href="/">Sourceline</a></div>
+        <p class="foot__about">A senior design project in the Department of Computer Engineering at Bilkent University, 2026–27.</p>
+      </div>
+      <nav class="foot__col foot__col--sections" aria-labelledby="foot-sections">
+        <h2 class="foot__head foot__h" id="foot-sections">Sections</h2>
+        <ul class="foot__list" role="list">
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#evidence">Evidence</a></li>
+          <li><a href="/#evaluation">Evaluation</a></li>
+          <li><a href="/#reports">Reports</a></li>
+          <li><a href="/#team">Team</a></li>
+        </ul>
+      </nav>
+      <nav class="foot__col" aria-labelledby="foot-elsewhere">
+        <h2 class="foot__head foot__h" id="foot-elsewhere">Elsewhere</h2>
+        <ul class="foot__list" role="list">
+          <li><a href="https://github.com/sourceline-cs491">GitHub organization <span class="foot__id">github.com/sourceline-cs491</span></a></li>
+          <li><a href="https://www.cs.bilkent.edu.tr/~cs4912/">CS491/492 course page <span class="foot__id">www.cs.bilkent.edu.tr/~cs4912</span></a></li>
+        </ul>
+      </nav>
     </div>
-    <nav aria-label="Project">
-      <h2>Project</h2>
-      <ul role="list">
-        <li><a href="/#how">How it works</a></li>
-        <li><a href="/#evaluation">Evaluation</a></li>
-        <li><a href="/#reports">Reports</a></li>
-        <li><a href="/#team">Team</a></li>
-      </ul>
-    </nav>
-    <nav aria-label="Elsewhere">
-      <h2>Elsewhere</h2>
-      <ul role="list">
-        <li><a href="https://github.com/sourceline-cs491">GitHub organization</a></li>
-        <li><a href="https://www.cs.bilkent.edu.tr/~cs4912/">CS491/492 course page</a></li>
-      </ul>
-    </nav>
   </div>
 </footer>
 </body>

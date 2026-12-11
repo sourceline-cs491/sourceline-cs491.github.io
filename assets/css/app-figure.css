@@ -89,7 +89,7 @@
 .review b { color: var(--ink); font-weight: 600; }
 .app .rest td { color: var(--ink-secondary); }
 .files { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-.files li { display: flex; justify-content: space-between; gap: var(--space-3); }
+.files li { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); }
 .more { margin-top: var(--space-3); }
 .files .cap { font: var(--text-caption); color: var(--ink-muted); white-space: nowrap; }
 
@@ -110,7 +110,7 @@
 .t-l { width: 36%; background: var(--sev-low); }
 .panel-text { color: var(--ink-secondary); }
 .app-main--narrow { flex-basis: 260px; }
-.app-side--narrow { flex-basis: 250px; }
+.app-side--narrow { flex-basis: 280px; }
 .app .strong { font-weight: 600; }
 
 @media (max-width: 640px) {
@@ -118,6 +118,15 @@
   .app-page { padding: var(--space-4); }
   .app .panel { padding: var(--space-4); }
   .app .panel--table, .app-nav span:not(.cur) { display: none; }
+  /* Figure 2 keeps its CVE panel: the Review flag is what its caption
+     describes. Both CVEs are High, as the summary says, so the severity
+     column goes, and each CVE stacks over what it applies to. */
+  .app .panel--below { display: block; }
+  .panel--below .table thead, .panel--below .table td:nth-child(2) { display: none; }
+  .panel--below .table tr { display: grid; gap: var(--space-1); padding: var(--space-3) 0; border-bottom: var(--stroke-hairline) solid var(--line); }
+  .panel--below .table tr:last-child { border-bottom: 0; }
+  .panel--below .table td { display: block; height: auto; padding: 0; border: 0; }
+  .files li { flex-wrap: wrap; column-gap: var(--space-3); }
   .ulab { width: 128px; }
 }
 .app .table td.applies { white-space: normal; }

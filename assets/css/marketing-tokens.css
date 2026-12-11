@@ -1,0 +1,37 @@
+/* Sourceline marketing layer: tokens for the public site, added beside the
+   design system. It imports the system's tokens and never redefines one. */
+
+@import url("tokens.css");
+
+:root {
+  /* Type. Sizes sit on the traditional scale (12 14 16 18 21 24 36 48 72)
+     that the product's 12/14/16/18/24 already follows, interpolated from a
+     390 px to a 1440 px window. Weights stay 400 and 600, with no tracking. */
+  --mk-display: 600 clamp(44px, 2.667vw + 33.6px, 72px) / 1.06 var(--font-sans);
+  --mk-id-display: 600 clamp(24px, 1.143vw + 19.54px, 36px) / 1.25 var(--font-mono);
+  --mk-headline: 600 clamp(28px, 0.762vw + 25.03px, 36px) / 1.17 var(--font-sans);
+  --mk-lead: 400 clamp(18px, 0.286vw + 16.89px, 21px) / 1.52 var(--font-sans);
+  --mk-reading: 400 clamp(17px, 0.095vw + 16.63px, 18px) / 1.56 var(--font-sans);
+  --mk-measure: 66ch;
+
+  /* Controls: the large button height on the public site. */
+  --mk-control-lg: 44px;
+
+  /* Space. Continues the system's doubling steps (24, 32, 48). */
+  --mk-space-8: 64px;
+  --mk-space-9: 96px;
+  --mk-space-10: 128px;
+  --mk-section: clamp(var(--mk-space-8), 6.095vw + 40.23px, var(--mk-space-10));
+
+  /* Motion. Decelerating, no overshoot. State changes are quick; the one
+     orchestrated sequence uses reveal and travel. */
+  --mk-dur-state: 120ms;
+  --mk-dur-reveal: 320ms;
+  --mk-dur-travel: 960ms;
+  --mk-stagger: 40ms;
+  --mk-ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Hero layout: text on five columns, the example result on seven. */
+  --mk-hero-columns: minmax(0, 5fr) minmax(0, 7fr);
+  --mk-hero-gap: var(--space-7);
+}
