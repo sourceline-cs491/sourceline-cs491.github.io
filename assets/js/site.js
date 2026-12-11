@@ -1,16 +1,17 @@
 (function () {
   var root = document.documentElement;
   var toggle = document.querySelector('.theme-toggle');
-  var COLORS = { light: '#F6F7F9', dark: '#121417' };
 
+  // Dark is the default; a saved choice wins.
   function current() {
-    return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
   }
 
   function apply(theme) {
     root.setAttribute('data-theme', theme);
+    var canvas = getComputedStyle(root).getPropertyValue('--canvas').trim();
     document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
-      meta.setAttribute('content', COLORS[theme]);
+      if (canvas) meta.setAttribute('content', canvas);
     });
     if (toggle) {
       toggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
@@ -26,15 +27,6 @@
       try { localStorage.setItem('theme', next); } catch (e) {}
     });
   }
-
-  var media = window.matchMedia('(prefers-color-scheme: dark)');
-  function onSystemChange(e) {
-    var saved = null;
-    try { saved = localStorage.getItem('theme'); } catch (err) {}
-    if (!saved) apply(e.matches ? 'dark' : 'light');
-  }
-  if (media.addEventListener) media.addEventListener('change', onSystemChange);
-  else if (media.addListener) media.addListener(onSystemChange);
 
   // Print in the light theme: dark text tokens are unreadable on paper.
   var beforePrint = null;
