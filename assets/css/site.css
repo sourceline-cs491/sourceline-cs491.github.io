@@ -500,6 +500,8 @@ main:focus { outline: none; }
 /* Tables */
 
 .table-frame {
+  /* Positioned, so visually hidden text in its cells stays inside the scroll box. */
+  position: relative;
   overflow: auto; max-height: 80vh;
   background: var(--surface);
   border: var(--stroke-hairline) solid var(--line);
