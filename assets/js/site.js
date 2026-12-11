@@ -70,4 +70,18 @@
       }
     });
   });
+
+  // On narrow phones the nav row scrolls; a link that gets keyboard focus
+  // while partly off the edge is brought fully into view, ring included.
+  var nav = document.querySelector('.site-nav');
+  if (nav) {
+    nav.addEventListener('focusin', function (event) {
+      if (nav.scrollWidth <= nav.clientWidth) return;
+      var link = event.target.getBoundingClientRect();
+      var box = nav.getBoundingClientRect();
+      var room = parseFloat(getComputedStyle(nav).paddingLeft) || 4;
+      if (link.right + room > box.right) nav.scrollLeft += link.right + room - box.right;
+      else if (link.left - room < box.left) nav.scrollLeft -= box.left - (link.left - room);
+    });
+  }
 })();

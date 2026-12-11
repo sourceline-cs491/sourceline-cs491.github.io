@@ -121,12 +121,24 @@ main:focus { outline: none; }
   html { scroll-padding-top: var(--space-5); }
   .site-header { position: static; }
   .site-header .wrap { flex-wrap: wrap; row-gap: 0; }
+  /* One line on every phone: the links spread across the row and, when
+     they don't fit, the row scrolls sideways and runs to the screen edge,
+     so the last link is cut there instead of wrapping. The padding leaves
+     room for the focus ring, which the scrolling box would otherwise clip. */
   .site-nav {
-    order: 3; width: 100%;
-    flex-wrap: wrap; gap: 0 var(--space-4);
-    padding-bottom: var(--space-2);
+    order: 3;
+    width: calc(100% + var(--space-1) + var(--page-pad));
+    margin: 0 calc(-1 * var(--page-pad)) 0 calc(-1 * var(--space-1));
+    padding: var(--space-1) var(--page-pad) var(--space-2) var(--space-1);
+    justify-content: space-between; gap: 0 var(--space-2);
+    overflow-x: auto; scrollbar-width: thin;
   }
-  .site-nav a { white-space: nowrap; min-height: 36px; }
+  .site-nav a { flex: none; white-space: nowrap; min-height: var(--control); }
+}
+/* Touch screens swipe the row; a pointer keeps a thin scrollbar. */
+@media (max-width: 860px) and (pointer: coarse) {
+  .site-nav { scrollbar-width: none; }
+  .site-nav::-webkit-scrollbar { display: none; }
 }
 
 /* Hero */
