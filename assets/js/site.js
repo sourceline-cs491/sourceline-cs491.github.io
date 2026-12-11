@@ -71,6 +71,76 @@
     });
   });
 
+  // Mark the link of the section on screen: the one whose box crosses a
+  // line a quarter of the way down the view, under the header. Sections
+  // without a link (Why, What it accepts, Export, References) mark none.
+  // Below 860px the header scrolls away with the page, so nothing is marked.
+  var header = document.querySelector('.site-header');
+  var links = [].slice.call(document.querySelectorAll('.site-nav a[href^="#"]'));
+  var targets = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  var narrow = window.matchMedia('(max-width: 860px)');
+  var queued = false;
+  var currentIndex = -1;
+  var sections = [].slice.call(document.querySelectorAll('main > section[id]'));
+  // The section the reader went to (a link, a shared address, a reload,
+  // Back) wins at the end of the page, where several linked sections can
+  // land at the same final scroll position.
+  var clicked = -1;
+  var reachedEnd = false;
+  function goneTo(i) { clicked = i; reachedEnd = false; queue(); }
+  var hrefs = links.map(function (a) { return a.getAttribute('href'); });
+  function fromHash() { goneTo(hrefs.indexOf(window.location.hash)); }
+  // Any in-page link counts, the footer's included: clicking the address
+  // already in the bar fires no hashchange.
+  document.addEventListener('click', function (event) {
+    // A click that opens a new tab or window leaves this page where it is.
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    var a = event.target.closest && event.target.closest('a[href^="#"]');
+    if (a) goneTo(hrefs.indexOf(a.getAttribute('href')));
+  });
+  function sectionOnScreen() {
+    if (narrow.matches) return -1;
+    var top = Math.max(0, header ? header.getBoundingClientRect().bottom : 0);
+    var line = top + Math.min(window.innerHeight * 0.25, 160);
+    var atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+    var onScreen = function (el) {
+      var r = el.getBoundingClientRect();
+      return r.top >= top - 1 && r.top < window.innerHeight;
+    };
+    if (atEnd) reachedEnd = true;
+    else if (reachedEnd) { clicked = -1; reachedEnd = false; }
+    if (atEnd && clicked >= 0 && targets[clicked] && onScreen(targets[clicked])) return clicked;
+    var crossing = null;
+    for (var i = 0; i < sections.length; i++) {
+      var box = sections[i].getBoundingClientRect();
+      if (box.top <= line && box.bottom > line) { crossing = sections[i]; break; }
+    }
+    // The last linked section may never reach the line; at the end of the
+    // page it counts once its top is on screen.
+    var end = targets.length - 1;
+    if (atEnd && targets[end] && onScreen(targets[end])) return end;
+    return targets.indexOf(crossing);
+  }
+  function mark() {
+    queued = false;
+    var next = sectionOnScreen();
+    if (next === currentIndex) return;
+    if (currentIndex >= 0) links[currentIndex].removeAttribute('aria-current');
+    if (next >= 0) links[next].setAttribute('aria-current', 'location');
+    currentIndex = next;
+  }
+  function queue() { if (!queued) { queued = true; window.requestAnimationFrame(mark); } }
+  if (links.length) {
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    window.addEventListener('load', queue);
+    window.addEventListener('hashchange', fromHash);
+    if (narrow.addEventListener) narrow.addEventListener('change', queue);
+    else narrow.addListener(queue);
+    fromHash();
+    mark();
+  }
+
   // On narrow phones the nav row scrolls; a link that gets keyboard focus
   // while partly off the edge is brought fully into view, ring included.
   var nav = document.querySelector('.site-nav');

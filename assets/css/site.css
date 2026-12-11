@@ -87,12 +87,28 @@ main:focus { outline: none; }
   color: var(--ink); text-decoration: none;
 }
 .wordmark:hover { color: var(--ink); }
+/* The section on screen is marked as the system's tabs mark the current
+   one: ink, 600 and a 2px rule that sits on the header's hairline. Each
+   link reserves its 600 width, so marking one never moves the others. */
 .site-nav { display: flex; gap: var(--space-5); }
 .site-nav a {
-  display: inline-flex; align-items: center; min-height: 32px;
+  position: relative;
+  display: inline-flex; flex-direction: column; justify-content: center; align-items: center; min-height: 32px;
   color: var(--ink-secondary); text-decoration: none; font: var(--text-body);
 }
+.site-nav a::before {
+  content: attr(data-label); height: 0; overflow: hidden; visibility: hidden;
+  font-weight: 600; white-space: nowrap;
+}
+.site-nav a::after {
+  content: ''; position: absolute; left: 0; right: 0; height: 2px;
+  bottom: calc((32px - var(--header-h)) / 2 - var(--stroke-hairline));
+  background: transparent;
+}
 .site-nav a:hover { color: var(--ink); }
+.site-nav a[aria-current] { color: var(--ink); font-weight: 600; }
+.site-nav a[aria-current]::after { background: var(--ink); }
+@media (forced-colors: active) { .site-nav a[aria-current]::after { background: CanvasText; } }
 .header-end { margin-left: auto; display: flex; align-items: center; gap: var(--space-2); }
 
 .btn {
@@ -133,7 +149,10 @@ main:focus { outline: none; }
     justify-content: space-between; gap: 0 var(--space-2);
     overflow-x: auto; scrollbar-width: thin;
   }
+  /* The header scrolls away here, so it marks no section and reserves
+     no width for one. */
   .site-nav a { flex: none; white-space: nowrap; min-height: var(--control); }
+  .site-nav a::before, .site-nav a::after { display: none; }
 }
 /* Touch screens swipe the row; a pointer keeps a thin scrollbar. */
 @media (max-width: 860px) and (pointer: coarse) {
@@ -678,6 +697,7 @@ main:focus { outline: none; }
 
 @media (prefers-reduced-motion: no-preference) {
   .btn, .site-nav a, a { transition: color var(--mk-dur-state) var(--mk-ease), background-color var(--mk-dur-state) var(--mk-ease), border-color var(--mk-dur-state) var(--mk-ease); }
+  .site-nav a::after { transition: background-color var(--mk-dur-state) var(--mk-ease); }
 }
 
 /* Section reveals: hidden only until their section plays, on screen only. */
