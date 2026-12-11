@@ -595,12 +595,31 @@ main:focus { outline: none; }
 }
 .crew__role { font: var(--text-small); color: var(--ink-secondary); }
 
-/* References */
+/* References: one source per hairline row. The link shows its address as
+   an identifier. */
 
-.refs { list-style: none; counter-reset: ref; border-top: var(--stroke-hairline) solid var(--line-strong); max-width: var(--measure); }
-.refs li { counter-increment: ref; display: grid; grid-template-columns: 40px minmax(0, 1fr); padding: var(--space-3) 0; border-bottom: var(--stroke-hairline) solid var(--line); color: var(--ink-secondary); }
-.refs li::before { content: counter(ref); color: var(--ink-muted); font-variant-numeric: tabular-nums; }
-.refs cite { font-style: normal; color: var(--ink); }
+.refs {
+  list-style: none; padding: 0; border-top: var(--stroke-hairline) solid var(--line-strong);
+  display: grid; grid-template-columns: minmax(0, 1fr) max-content max-content; column-gap: var(--space-5);
+}
+.refs__row {
+  grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: baseline;
+  padding: var(--space-4) 0; border-bottom: var(--stroke-hairline) solid var(--line);
+}
+.refs__doc { display: grid; gap: 2px; max-width: var(--mk-measure); }
+.refs__title { font: var(--reading); font-weight: 600; }
+.refs__title cite { font-style: normal; }
+.refs__src, .refs__kind { font: var(--reading); color: var(--ink-secondary); }
+.refs__link { font: var(--id-body); }
+.refs__link a { overflow-wrap: anywhere; }
+@media (max-width: 1000px) {
+  /* Title first, then one meta line: the kind, then the link, which breaks
+     at its slashes when it does not fit. */
+  .refs { display: block; }
+  .refs__row { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-4); }
+  .refs__doc { flex: 1 1 100%; }
+  .refs__link { flex: 1 1 0; min-width: 0; }
+}
 
 /* Footer: three columns on hairline rows, their head rules on one line.
    An external link shows where it goes as a muted identifier. */
