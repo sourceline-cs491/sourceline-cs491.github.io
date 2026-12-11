@@ -35,6 +35,7 @@
       if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       document.documentElement.setAttribute('data-theme', t);
     } catch (e) {}
+    document.documentElement.classList.add('js');
   })();
 </script>
 <link rel="stylesheet" href="/assets/css/tokens.css">
@@ -86,19 +87,19 @@
     <div class="wrap">
       <p class="eyebrow">Senior design project, Bilkent University</p>
       <h1 id="hero-title">Recover the SBOM from stripped firmware.</h1>
-      <p class="lead">Sourceline finds the open-source libraries inside stripped MIPS32 and ARM32 firmware binaries, names the versions their code is consistent with, maps them to known CVEs and exports a CycloneDX SBOM. <strong>Every result shows the evidence behind it.</strong></p>
+      <p class="lead">Sourceline lists the open-source libraries compiled into stripped MIPS32 and ARM32 firmware, the versions their code matches and the known CVEs for those versions. It exports the result as a CycloneDX software bill of materials (SBOM). <strong>Every result shows the evidence behind it.</strong></p>
       <div class="actions">
         <a class="btn btn--primary btn--lg" href="#how">See how it works</a>
-        <a class="btn btn--lg" href="#reports">Read the reports</a>
+        <a class="btn btn--lg" href="#output">See the SBOM it writes</a>
       </div>
       <dl class="meta">
-        <div><dt>Pronunciation</dt><dd>SORSS-line <span class="mono">/ˈsɔːrs.laɪn/</span></dd></div>
-        <div><dt>Course</dt><dd>CS491/492 Senior Design</dd></div>
-        <div><dt>Academic year</dt><dd>2026–27</dd></div>
-        <div><dt>Department</dt><dd>Computer Engineering</dd></div>
+        <div><dt>Status</dt><dd>In development</dd></div>
+        <div><dt>CS491 demo</dt><dd>December 2026</dd></div>
+        <div><dt>Pronunciation</dt><dd>SORSS-line, like “source line”</dd></div>
       </dl>
 
       <figure class="figure">
+        <p class="figure-note">Example analysis. Example Router X1 is not a real device, and these numbers are not measured results.</p>
         <div class="frame">
           <div class="app" inert aria-hidden="true">
             <div class="app-bar">
@@ -180,7 +181,7 @@
             </div>
           </div>
         </div>
-        <figcaption><b>Figure 1</b><span>Analysis overview in the Sourceline web app. Example data: Example Router X1 is not a real device, and these are not measured results.</span></figcaption>
+        <figcaption><b>Figure 1</b><span>Analysis overview in the Sourceline web app: the components found, the binaries they were found in, and the CVEs by severity.</span></figcaption>
       </figure>
     </div>
   </section>
@@ -205,8 +206,8 @@
         </div>
         <div>
           <h3>Sourceline</h3>
-          <p>Compares the functions in the stripped binary with builds of every release of each library, compiled by the team.</p>
-          <p class="limit"><b>Where it stops</b>It finds only libraries in its corpus, and reports a set of versions when releases compile to the same code.</p>
+          <p>Compares the functions in the stripped binary with the team's own builds of each library release in its corpus.</p>
+          <p class="limit"><b>Where it stops</b>It finds only libraries and build settings in its corpus, and reports a set of versions when releases compile to the same code.</p>
         </div>
       </div>
     </div>
@@ -217,55 +218,87 @@
       <hr class="section-rule">
       <div class="section-head">
         <h2 id="how-title">From firmware image to SBOM</h2>
-        <p>Five stages. Each one has an output you can check and a limit it states.</p>
+        <p>Each stage has an output you can check and a limit it states. The numbers come from the example in Figure 1.</p>
       </div>
-      <ol class="section-body pipeline">
+      <ol class="section-body pipeline" role="list">
         <li>
-          <span class="n">01</span>
+          <span class="n" aria-hidden="true">1</span>
           <h3>Extract</h3>
-          <p class="what">Unpacks the firmware image and collects its ELF executables and shared libraries.</p>
+          <p class="what">Unpacks the firmware image and collects its ELF files.</p>
           <dl>
-            <div><dt>In the example</dt><dd>214 binaries from a SquashFS root filesystem</dd></div>
-            <div><dt>Limit</dt><dd>Files that aren't MIPS32 or ARM32 ELF are skipped, and listed with the reason.</dd></div>
+            <div><dt>In Figure 1</dt><dd>214 binaries from a SquashFS root filesystem</dd></div>
+            <div><dt>Limit</dt><dd>ELF files that aren't ARM32 or MIPS32 are skipped and listed with the reason; other files are counted.</dd></div>
           </dl>
         </li>
         <li>
-          <span class="n">02</span>
+          <span class="n" aria-hidden="true">2</span>
           <h3>Recover functions</h3>
           <p class="what">Disassembles each binary with Ghidra and finds function boundaries without symbols. Each function becomes a record of its masked instruction text, opcode n-grams, constants and control-flow counts.</p>
           <dl>
-            <div><dt>In the example</dt><dd>48,310 functions</dd></div>
-            <div><dt>Limit</dt><dd>Static analysis only: code that is unpacked or generated at run time isn't seen.</dd></div>
+            <div><dt>In Figure 1</dt><dd>48,310 functions</dd></div>
+            <div><dt>Limit</dt><dd>In stripped code some function starts aren't found (nearly half of libexpat's on ARM32 at <span class="mono">-O2</span>), so fewer functions can match.</dd></div>
           </dl>
         </li>
         <li>
-          <span class="n">03</span>
+          <span class="n" aria-hidden="true">3</span>
           <h3>Match</h3>
-          <p class="what">Looks each function up in a reference database built from every release of each library, compiled with GCC for MIPS32 and ARM32 at several optimization levels.</p>
+          <p class="what">Looks each function up in a reference database built from the corpus: the team's own builds of each library release, compiled with GCC for ARM32 and MIPS32 at several optimization levels.</p>
           <dl>
-            <div><dt>In the example</dt><dd>zlib: 61 of 152 functions match exactly</dd></div>
+            <div><dt>In Figure 1</dt><dd>zlib: 61 of 152 functions match exactly</dd></div>
             <div><dt>Limit</dt><dd>A library or build setting missing from the corpus can't be matched.</dd></div>
           </dl>
         </li>
         <li>
-          <span class="n">04</span>
+          <span class="n" aria-hidden="true">4</span>
           <h3>Identify</h3>
-          <p class="what">Gives each library a status from its exact matches and keeps every version the matched code is consistent with.</p>
+          <p class="what">Gives each library a status from its exact matches, or from exact and close matches together, and keeps every version the matched code is consistent with.</p>
           <dl>
-            <div><dt>In the example</dt><dd>zlib <span class="mono">1.2.12, 1.2.13</span>, present</dd></div>
+            <div><dt>In Figure 1</dt><dd>zlib <span class="mono">1.2.12, 1.2.13</span>, present</dd></div>
             <div><dt>Limit</dt><dd>Releases that compile to identical code can't be told apart, so all of them are reported.</dd></div>
           </dl>
         </li>
         <li>
-          <span class="n">05</span>
+          <span class="n" aria-hidden="true">5</span>
           <h3>Report</h3>
           <p class="what">Maps each version set to CVEs from the National Vulnerability Database and writes a CycloneDX 1.6 SBOM.</p>
           <dl>
-            <div><dt>In the example</dt><dd>24 CVEs across 4 components</dd></div>
-            <div><dt>Limit</dt><dd>A library the vulnerability data doesn't cover reads "Not checked", never 0 CVEs.</dd></div>
+            <div><dt>In Figure 1</dt><dd>24 CVEs across 4 components</dd></div>
+            <div><dt>Limit</dt><dd>A library the vulnerability data doesn't cover reads “Not checked”, never 0 CVEs.</dd></div>
           </dl>
         </li>
       </ol>
+    </div>
+  </section>
+
+  <section class="section" id="scope" aria-labelledby="scope-title">
+    <div class="wrap">
+      <hr class="section-rule">
+      <div class="section-head">
+        <h2 id="scope-title">What it accepts</h2>
+        <p>Results hold for code built the way the corpus was built. A vendor image compiled with other settings can read “Not found” even when the library is there.</p>
+      </div>
+      <div class="section-body scope">
+        <div>
+          <h3>Supported</h3>
+          <ul role="list">
+            <li><b>Linux-based firmware</b>, as an image or as its extracted root filesystem</li>
+            <li><b>ELF files</b>, stripped or not; statically linked code is the main case</li>
+            <li><b>ARM32</b> little-endian and <b>MIPS32</b> big-endian</li>
+            <li><b>C libraries built with GCC and musl</b> at <span class="mono">-O0</span>, <span class="mono">-O2</span> and <span class="mono">-Os</span>, without LTO or hardening</li>
+            <li><b>The CS491 demo covers five libraries:</b> zlib, libexpat, libpng, mbedTLS and freetype</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Not supported</h3>
+          <ul role="list">
+            <li><b>Other architectures</b>, including x86, AArch64, big-endian ARM and little-endian MIPS</li>
+            <li><b>Other compilers and libcs</b>, LTO, and build settings the corpus hasn't seen</li>
+            <li><b>Libraries outside the corpus</b>, which can't be found at all</li>
+            <li><b>Encrypted images</b> that can't be unpacked</li>
+            <li><b>Run-time behavior</b>: the analysis is static only</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -280,7 +313,7 @@
         <div>
           <dl class="terms">
             <div><dt>Present</dt><dd>The library passes the presence rule: its exact matches cover more than a tenth of its functions.</dd></div>
-            <div><dt><span class="flag">Similar</span></dt><dd>Too few functions match exactly for the presence rule, but far more of the binary's functions match the library than chance explains.</dd></div>
+            <div><dt><span class="flag">Similar</span></dt><dd>Too few functions match exactly for the presence rule, but far more of the binary's functions match the library exactly or closely than chance explains. The evidence is shown as a count, such as 188 of the binary's 1,530 functions.</dd></div>
             <div><dt><span class="flag">Unconfirmed</span></dt><dd>A version was reported for a library that passed neither test. It is left out of an SBOM unless you include it.</dd></div>
             <div><dt><span class="none">Not found</span></dt><dd>Not enough exact evidence. A build the corpus hasn't seen can leave no match, so this never means absent.</dd></div>
           </dl>
@@ -337,15 +370,28 @@
                       <div class="panel-h"><h3>Found in<span class="count">6</span></h3></div>
                       <ul class="files">
                         <li><span class="link mono">/lib/libz.so.1</span><span class="cap">shared</span></li>
+                        <li><span class="link mono">/usr/bin/fw_unpack</span><span class="cap">static copy</span></li>
                         <li><span class="link mono">/usr/sbin/uhttpd</span><span class="cap">static copy</span></li>
                       </ul>
+                      <p class="more"><span class="link">Show 3 more</span></p>
                     </div>
                   </div>
+                </div>
+                <div class="panel panel--table panel--below">
+                  <div class="panel-h"><h3>Vulnerabilities<span class="count">6</span></h3></div>
+                  <table class="table">
+                    <thead><tr><th>CVE</th><th>Severity</th><th>Applies to</th></tr></thead>
+                    <tbody>
+                      <tr><td><span class="link mono">CVE-20XX-0001</span></td><td><span class="sev"><span class="meter h"><i></i><i></i><i></i><i></i></span>High</span></td><td class="applies">All versions</td></tr>
+                      <tr><td><span class="link mono">CVE-20XX-0002</span></td><td><span class="sev"><span class="meter h"><i></i><i></i><i></i><i></i></span>High</span></td><td class="applies"><span class="flag">Review</span> Only if <span class="mono">1.2.12</span></td></tr>
+                    </tbody>
+                  </table>
+                  <p class="shown">Showing 2 of 6</p>
                 </div>
               </div>
             </div>
           </div>
-          <figcaption><b>Figure 2</b><span>Component detail for zlib in the example analysis. Two versions match the same 61 functions, so both are kept; the version string found in the binary doesn't narrow the set.</span></figcaption>
+          <figcaption><b>Figure 2</b><span>Component detail for zlib in the example analysis. Two versions match the same 61 functions, so both are kept, and the version string found in the binary doesn't narrow the set. A CVE that affects only one of them is flagged for review. CVE IDs are placeholders.</span></figcaption>
         </figure>
       </div>
     </div>
@@ -355,20 +401,20 @@
     <div class="wrap">
       <hr class="section-rule">
       <div class="section-head">
-        <h2 id="output-title">An SBOM other tools can read</h2>
-        <p>Exports follow CycloneDX 1.6, in JSON or XML. A version set stays a set, so tools that match CVEs by version don't drop the versions that weren't picked.</p>
+        <h2 id="output-title">An SBOM in CycloneDX 1.6</h2>
+        <p>Exports are CycloneDX 1.6 files, in JSON or XML, so standard tools can read the components and their CVEs. When several versions can't be told apart, all of them are kept as properties instead of one being picked.</p>
       </div>
       <div class="section-body split">
         <dl class="terms">
           <div><dt>Firmware</dt><dd>The image's name, firmware version and SHA-256, with the analysis provenance.</dd></div>
           <div><dt>Components</dt><dd>One per library, with its CPE, its status and each version of its set as a property.</dd></div>
           <div><dt>Vulnerabilities</dt><dd>Each CVE from the NVD with its score, severity and vector, and every version of the set marked affected or unaffected.</dd></div>
-          <div><dt>Tools</dt><dd>The version and repository of each tool that produced the result.</dd></div>
+          <div><dt>Tools</dt><dd>When the identification service reports them, the version and repository of each tool that produced the result.</dd></div>
           <div><dt>Left out</dt><dd>Similar and unconfirmed components, unless you choose to include them. The file still says which they are.</dd></div>
         </dl>
         <figure class="figure figure--tight">
           <div class="code">
-            <div class="code-bar"><span>components[1]</span><button class="btn btn--quiet copy-btn" type="button" data-copy="sbom-sample"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"/></svg><span>Copy</span></button></div>
+            <div class="code-bar"><span>components[1]</span><button class="btn btn--quiet copy-btn" type="button" data-copy="sbom-sample"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"/></svg><span>Copy JSON</span></button><span class="visually-hidden" role="status" aria-live="polite"></span></div>
 <pre id="sbom-sample"><code>{
   <span class="k">"type"</span>: "library",
   <span class="k">"bom-ref"</span>: "c-zlib",
@@ -376,9 +422,10 @@
   <span class="k">"description"</span>: "One of versions 1.2.12, 1.2.13; the binary's code does not tell them apart.",
   <span class="k">"cpe"</span>: "cpe:2.3:a:zlib:zlib:*:*:*:*:*:*:*:*",
   <span class="k">"properties"</span>: [
-    { <span class="k">"name"</span>: "sourceline:status", <span class="k">"value"</span>: "present" },
     { <span class="k">"name"</span>: "sourceline:versionSet", <span class="k">"value"</span>: "1.2.12" },
     { <span class="k">"name"</span>: "sourceline:versionSet", <span class="k">"value"</span>: "1.2.13" },
+    { <span class="k">"name"</span>: "sourceline:status", <span class="k">"value"</span>: "present" },
+    { <span class="k">"name"</span>: "sourceline:cpe", <span class="k">"value"</span>: "zlib:zlib" },
     { <span class="k">"name"</span>: "sourceline:vulnerabilities", <span class="k">"value"</span>: "checked" }
   ]
 }</code></pre>
@@ -393,59 +440,29 @@
     <div class="wrap">
       <hr class="section-rule">
       <div class="section-head">
-        <h2 id="evaluation-title">Measured in the open</h2>
-        <p>Commercial tools in this space publish no accuracy figures. Sourceline will report its results on test binaries with known contents, including the configurations where it does worst.</p>
+        <h2 id="evaluation-title">How accuracy will be measured</h2>
+        <p>Sourceline will report its results on test binaries with known contents, for every build configuration, including the ones where it does worst.</p>
       </div>
       <div class="section-body split">
         <dl class="method">
           <div><dt>Question</dt><dd>How often is the true library version inside the reported version set?</dd></div>
-          <div><dt>Test set</dt><dd>Statically linked programs, one per library version, built separately from the corpus.</dd></div>
+          <div><dt>Test set</dt><dd>Statically linked driver programs, one per library version and build configuration. They link the same library code as the corpus, so they test configurations the corpus has seen.</dd></div>
           <div><dt>Ground truth</dt><dd>The exact library version each test binary was built with.</dd></div>
           <div><dt>Metrics</dt><dd><b>Containment:</b> the true version is in the reported set. <b>Exact set:</b> the set is exactly the versions identical in that binary. <b>Mean set size:</b> versions per reported set. <b>Ceiling:</b> the best value the test set allows.</dd></div>
         </dl>
-        <div class="table-frame">
+        <div class="table-frame" tabindex="0" role="region" aria-labelledby="results-caption">
           <table class="table">
-            <caption>Results by build configuration</caption>
-            <thead><tr><th scope="col">Architecture</th><th scope="col">Compiler</th><th scope="col">Results</th></tr></thead>
+            <caption id="results-caption">Results by build configuration</caption>
+            <thead><tr><th scope="col">Architecture</th><th scope="col">Build</th><th scope="col">Results</th></tr></thead>
             <tbody>
-              <tr><td>MIPS32</td><td class="mono">gcc -O0</td><td class="muted">Not measured yet</td></tr>
-              <tr><td>MIPS32</td><td class="mono">gcc -O2</td><td class="muted">Not measured yet</td></tr>
-              <tr><td>MIPS32</td><td class="mono">gcc -Os</td><td class="muted">Not measured yet</td></tr>
-              <tr><td>ARM32</td><td class="mono">gcc -O0</td><td class="muted">Not measured yet</td></tr>
-              <tr><td>ARM32</td><td class="mono">gcc -O2</td><td class="muted">Not measured yet</td></tr>
-              <tr><td>ARM32</td><td class="mono">gcc -Os</td><td class="muted">Not measured yet</td></tr>
+              <tr><th scope="row">MIPS32</th><td class="mono">gcc -O0</td><td class="muted">Not measured yet</td></tr>
+              <tr><th scope="row">MIPS32</th><td class="mono">gcc -O2</td><td class="muted">Not measured yet</td></tr>
+              <tr><th scope="row">MIPS32</th><td class="mono">gcc -Os</td><td class="muted">Not measured yet</td></tr>
+              <tr><th scope="row">ARM32</th><td class="mono">gcc -O0</td><td class="muted">Not measured yet</td></tr>
+              <tr><th scope="row">ARM32</th><td class="mono">gcc -O2</td><td class="muted">Not measured yet</td></tr>
+              <tr><th scope="row">ARM32</th><td class="mono">gcc -Os</td><td class="muted">Not measured yet</td></tr>
             </tbody>
           </table>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="scope" aria-labelledby="scope-title">
-    <div class="wrap">
-      <hr class="section-rule">
-      <div class="section-head">
-        <h2 id="scope-title">Scope</h2>
-      </div>
-      <div class="section-body scope">
-        <div>
-          <h3>Supported</h3>
-          <ul>
-            <li><b>Linux-based firmware</b>, as an image or as its extracted root filesystem</li>
-            <li><b>ELF executables and shared libraries</b>, stripped or not</li>
-            <li><b>ARM32 and MIPS32</b>, big-endian</li>
-            <li><b>C libraries built with GCC</b> at <span class="mono">-O0</span>, <span class="mono">-O2</span> and <span class="mono">-Os</span></li>
-            <li><b>Five libraries for the CS491 demo:</b> zlib, libexpat, libpng, mbedTLS and freetype</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Not supported</h3>
-          <ul>
-            <li><b>Other architectures</b>, including x86, AArch64 and little-endian MIPS</li>
-            <li><b>Libraries outside the corpus</b>, which can't be found at all</li>
-            <li><b>Encrypted images</b> that can't be unpacked</li>
-            <li><b>Run-time behavior</b>: the analysis is static only</li>
-          </ul>
         </div>
       </div>
     </div>
@@ -457,19 +474,19 @@
       <div class="section-head">
         <h2 id="reports-title">Reports</h2>
       </div>
-      <div class="section-body table-frame">
-        <table class="table">
-          <caption class="visually-hidden">Course deliverables</caption>
-          <thead><tr><th scope="col">Document</th><th scope="col">Course</th><th scope="col">Due</th><th scope="col">File</th></tr></thead>
-          <tbody>
-            <tr><td><span class="doc">Project specification</span><span class="doc-sub">Description, requirements, constraints, standards and professional responsibilities.</span></td><td>CS491</td><td class="nowrap">23 Nov 2026</td><td class="muted nowrap">Not published yet</td></tr>
-            <tr><td><span class="doc">Analysis and requirements report</span><span class="doc-sub">Use cases, risks and alternatives, project plan and teamwork.</span></td><td>CS491</td><td class="nowrap">18 Dec 2026</td><td class="muted nowrap">Not published yet</td></tr>
-            <tr><td><span class="doc">CS491 presentation and demo</span><span class="doc-sub">Slides from the end-of-semester demo.</span></td><td>CS491</td><td class="nowrap">Dec 2026</td><td class="muted nowrap">Not published yet</td></tr>
-            <tr><td><span class="doc">Detailed design report</span><span class="doc-sub">Architecture, subsystem services and test cases.</span></td><td>CS492</td><td class="muted nowrap">Not announced</td><td class="muted nowrap">Not published yet</td></tr>
-            <tr><td><span class="doc">Final report</span><span class="doc-sub">Final architecture, implementation, test results and future work.</span></td><td>CS492</td><td class="muted nowrap">Not announced</td><td class="muted nowrap">Not published yet</td></tr>
-            <tr><td><span class="doc">User manual</span><span class="doc-sub">Installation and use.</span></td><td>CS492</td><td class="muted nowrap">Not announced</td><td class="muted nowrap">Not published yet</td></tr>
-          </tbody>
-        </table>
+      <div class="section-body">
+        <div class="table-frame" tabindex="0" role="region" aria-labelledby="reports-caption">
+          <table class="table">
+            <caption id="reports-caption" class="visually-hidden">CS491 reports</caption>
+            <thead><tr><th scope="col">Document</th><th scope="col">Course</th><th scope="col">Due</th><th scope="col">File</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span class="doc">Project specification</span><span class="doc-sub">Description, requirements, constraints, standards and professional responsibilities.</span></th><td>CS491</td><td class="nowrap">23 Nov 2026</td><td class="muted nowrap">Not public yet</td></tr>
+              <tr><th scope="row"><span class="doc">Analysis and requirements report</span><span class="doc-sub">Use cases, risks and alternatives, project plan and teamwork.</span></th><td>CS491</td><td class="nowrap">18 Dec 2026</td><td class="muted nowrap">Not public yet</td></tr>
+              <tr><th scope="row"><span class="doc">CS491 presentation and demo</span><span class="doc-sub">Slides from the end-of-semester demo.</span></th><td>CS491</td><td class="nowrap">December 2026</td><td class="muted nowrap">Not public yet</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="after-note">The CS492 documents (detailed design report, final report and user manual) are added here in spring 2027.</p>
       </div>
     </div>
   </section>
@@ -481,18 +498,17 @@
         <h2 id="team-title">Team</h2>
       </div>
       <div class="section-body">
-        <ul class="people">
-          <li>Alperen Kalyoncu</li>
-          <li>Arda Selim Arslan</li>
-          <li>Deniz Can Yoldaş</li>
-          <li>Emre Altuner</li>
-          <li>Rıfat Arifoğlu</li>
+        <ul class="people" role="list">
+          <li>Alperen Kalyoncu<span class="role">Vulnerability data and SBOM export</span></li>
+          <li>Arda Selim Arslan<span class="role">Identification</span></li>
+          <li>Deniz Can Yoldaş<span class="role">Corpus, vulnerability data and SBOM export</span></li>
+          <li>Emre Altuner<span class="role">Corpus</span></li>
+          <li>Rıfat Arifoğlu<span class="role">Fingerprinting, identification and web app</span></li>
         </ul>
         <div class="supervision">
           <h3>Supervision</h3>
-          <ul class="people">
-            <li>Abdullah Talayhan<span class="role">Supervisor</span></li>
-            <li>Abdullah Talayhan<span class="role">Innovation expert</span></li>
+          <ul class="people" role="list">
+            <li>Abdullah Talayhan<span class="role">Supervisor and innovation expert</span></li>
           </ul>
         </div>
       </div>
@@ -505,11 +521,11 @@
       <div class="section-head">
         <h2 id="references-title">References</h2>
       </div>
-      <ol class="section-body refs">
-        <li><span><cite>CycloneDX Specification, version 1.6</cite>. Ecma International, ECMA-424. <a href="https://cyclonedx.org/specification/overview/">cyclonedx.org</a></span></li>
+      <ol class="section-body refs" role="list">
+        <li><span><cite>CycloneDX Specification, version 1.6</cite>. Ecma International, ECMA-424, 1st edition, June 2024. <a href="https://cyclonedx.org/specification/overview/">cyclonedx.org</a></span></li>
         <li><span><cite>National Vulnerability Database</cite>. NIST. <a href="https://nvd.nist.gov/">nvd.nist.gov</a></span></li>
         <li><span><cite>Ghidra software reverse engineering framework</cite>. National Security Agency. <a href="https://ghidra-sre.org/">ghidra-sre.org</a></span></li>
-        <li><span>D. Kim, E. Kim, S. K. Cha, S. Son and Y. Kim. <cite>Revisiting Binary Code Similarity Analysis Using Interpretable Feature Engineering and Lessons Learned</cite>. IEEE Transactions on Software Engineering. <a href="https://arxiv.org/abs/2011.10749">arXiv:2011.10749</a></span></li>
+        <li><span>D. Kim, E. Kim, S. K. Cha, S. Son and Y. Kim. <cite>Revisiting Binary Code Similarity Analysis Using Interpretable Feature Engineering and Lessons Learned</cite>. IEEE Transactions on Software Engineering, 2022. <a href="https://doi.org/10.1109/TSE.2022.3187689">doi:10.1109/TSE.2022.3187689</a></span></li>
       </ol>
     </div>
   </section>
@@ -524,7 +540,7 @@
     </div>
     <nav aria-label="Project">
       <h2>Project</h2>
-      <ul>
+      <ul role="list">
         <li><a href="#how">How it works</a></li>
         <li><a href="#evaluation">Evaluation</a></li>
         <li><a href="#reports">Reports</a></li>
@@ -533,7 +549,7 @@
     </nav>
     <nav aria-label="Elsewhere">
       <h2>Elsewhere</h2>
-      <ul>
+      <ul role="list">
         <li><a href="https://github.com/sourceline-cs491">GitHub organization</a></li>
         <li><a href="https://www.cs.bilkent.edu.tr/~cs4912/">CS491/492 course page</a></li>
       </ul>
