@@ -33,6 +33,12 @@
   window.addEventListener('beforeprint', function () { beforePrint = current(); root.setAttribute('data-theme', 'light'); });
   window.addEventListener('afterprint', function () { if (beforePrint) root.setAttribute('data-theme', beforePrint); });
 
+  // Each code line hangs from its own indent when it wraps.
+  [].slice.call(document.querySelectorAll('.lines .ln')).forEach(function (line) {
+    var lead = /^ */.exec(line.textContent)[0].length;
+    if (lead) line.style.setProperty('--in', lead);
+  });
+
   document.querySelectorAll('[data-copy]').forEach(function (button) {
     var label = button.querySelector('span');
     var status = button.parentNode.querySelector('[role="status"]');

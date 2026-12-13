@@ -477,6 +477,7 @@ main:focus { outline: none; }
   font: var(--id-body); color: var(--ink);
   tab-size: 2;
 }
+.code pre code { font: inherit; }
 .code .k { color: var(--ink-secondary); }
 .copy-btn { min-height: var(--control); padding: 0 var(--space-3); font: var(--text-small); }
 .copy-btn .ic { width: 16px; height: 16px; }
@@ -498,13 +499,14 @@ main:focus { outline: none; }
 .export__figure { display: grid; gap: var(--space-4); }
 .export__figure figcaption { margin-top: 0; }
 
-/* Line numbers sit in a hairline gutter; a wrapped line hangs 2ch in, so
-   every line of JSON still starts on its own edge. */
+/* Line numbers sit in a hairline gutter. A wrapped line hangs 2ch inside
+   its own indent (--in, the line's leading spaces, set by site.js), so the
+   nesting still reads on phones; long identifiers break at <wbr>. */
 .code pre.lines { counter-reset: line; padding-left: 0; white-space: normal; }
 .lines .ln {
   display: block; position: relative; white-space: pre-wrap; overflow-wrap: anywhere;
-  padding-left: calc(2ch + var(--space-3) + var(--space-3) + var(--space-3) + 2ch);
-  text-indent: -2ch;
+  padding-left: calc(2ch + var(--space-3) + var(--space-3) + var(--space-3) + (var(--in, 0) + 2) * 1ch);
+  text-indent: calc((var(--in, 0) + 2) * -1ch);
 }
 .lines .ln::before {
   counter-increment: line; content: counter(line);
