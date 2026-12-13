@@ -254,7 +254,7 @@ main:focus { outline: none; }
 .cve dd.mono, .cve .mono { font: var(--id-body); }
 
 .stage__caption { margin-top: var(--space-5); max-width: var(--mk-measure); font: var(--text-small); color: var(--ink-muted); text-wrap: pretty; }
-.stage__caption .mono { font-size: 1em; }
+.stage__caption .mono, .figure figcaption .mono { font-size: 1em; }
 
 @media (max-width: 520px) {
   .result { padding: var(--space-4); }
