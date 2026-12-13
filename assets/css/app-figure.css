@@ -7,7 +7,7 @@
 
 .app-bar {
   display: flex; align-items: stretch; gap: var(--space-6);
-  min-height: 52px; padding: 0 var(--space-5);
+  min-height: 56px; padding: 0 var(--space-5);
   background: var(--surface); border-bottom: var(--stroke-hairline) solid var(--line);
 }
 .app-brand { display: flex; align-items: center; font: var(--title-panel); }
@@ -34,14 +34,14 @@
   background: var(--accent); color: var(--on-accent); font: var(--text-strong);
 }
 
-.app-tabs { display: flex; gap: var(--space-5); margin-top: var(--space-4); border-bottom: var(--stroke-hairline) solid var(--line); }
+.app-tabs { display: flex; gap: var(--space-5); margin-top: 20px; border-bottom: var(--stroke-hairline) solid var(--line); }
 .app-tabs span { padding: 10px 0; margin-bottom: -1px; border-bottom: 2px solid transparent; color: var(--ink-secondary); font-size: 15px; }
 .app-tabs .cur { color: var(--ink); font-weight: 600; border-bottom-color: var(--ink); }
 .app-tabs .n { color: var(--ink-muted); }
 
 .app-grid { display: flex; flex-wrap: wrap; gap: var(--space-5); margin-top: var(--space-5); align-items: flex-start; }
 .app-main { flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-5); }
-.app-side { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-5); }
+.app-side { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-5); }
 
 .panel { background: var(--surface); border: var(--stroke-hairline) solid var(--line); border-radius: var(--radius-panel); padding: 20px var(--space-5); }
 .panel-h { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2); margin-bottom: 14px; }
@@ -52,7 +52,7 @@
 
 .umap { display: flex; flex-direction: column; gap: var(--space-2); }
 .urow { display: flex; align-items: flex-start; gap: var(--space-4); }
-.ulab { display: flex; align-items: center; gap: var(--space-2); width: 160px; flex-shrink: 0; font: var(--text-small); }
+.ulab { display: flex; align-items: center; gap: var(--space-2); width: 168px; flex-shrink: 0; font: var(--text-small); }
 .ulab .n { color: var(--ink-muted); font-variant-numeric: tabular-nums; }
 .units { display: flex; flex-wrap: wrap; gap: var(--space-1); padding-top: 1px; }
 .u { display: block; width: 16px; height: 16px; border-radius: var(--radius-mark); }
@@ -69,9 +69,11 @@
 .app .table th { position: static; }
 .app .table td { white-space: nowrap; }
 .app .lib { font-weight: 600; }
-.app td.status .flag { margin-left: -7.5px; }
+.app td.status .flag { margin-left: calc(-6px - var(--stroke-uncertain)); }
+.app .table th:first-child, .app .table td:first-child { padding-left: var(--space-3); }
+.app .table th:last-child, .app .table td:last-child { padding-right: var(--space-3); }
 
-.sevrow { display: grid; grid-template-columns: 104px minmax(0, 1fr) 28px; align-items: center; gap: var(--space-3); font: var(--text-small); }
+.sevrow { display: grid; grid-template-columns: 116px minmax(0, 1fr) 32px; align-items: center; gap: var(--space-3); font: var(--text-small); }
 .sevrows { display: flex; flex-direction: column; gap: var(--space-3); }
 .track { height: 8px; background: var(--mark-soft); border-radius: var(--radius-mark); overflow: hidden; }
 .track i { display: block; height: 100%; border-radius: var(--radius-mark); }
@@ -81,15 +83,15 @@
 .kv dd { white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
 .kv dd.mono { font: var(--id-body); }
 
-.review {
+.app .review {
   border: var(--stroke-uncertain) dashed var(--line-uncertain); border-radius: var(--radius-panel);
   padding: var(--space-3) var(--space-4); margin-bottom: var(--space-4);
   color: var(--ink-secondary);
 }
-.review b { color: var(--ink); font-weight: 600; }
+.app .review b { color: var(--ink); font-weight: 600; }
 .app .rest td { color: var(--ink-secondary); }
 .files { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-.files li { display: flex; justify-content: space-between; gap: var(--space-3); }
+.files li { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); }
 .more { margin-top: var(--space-3); }
 .files .cap { font: var(--text-caption); color: var(--ink-muted); white-space: nowrap; }
 
@@ -103,14 +105,13 @@
 .k-none { background: var(--mark-soft); }
 .k-skip { border: var(--stroke-uncertain) dashed var(--line-uncertain); }
 .panel--table { padding-bottom: var(--space-2); }
-.panel--table .table th:first-child, .panel--table .table td:first-child { padding-left: 0; }
 .t-c { width: 18%; background: var(--sev-critical); }
 .t-h { width: 64%; background: var(--sev-high); }
 .t-m { width: 100%; background: var(--sev-medium); }
 .t-l { width: 36%; background: var(--sev-low); }
 .panel-text { color: var(--ink-secondary); }
 .app-main--narrow { flex-basis: 260px; }
-.app-side--narrow { flex-basis: 250px; }
+.app-side--narrow { flex-basis: 280px; }
 .app .strong { font-weight: 600; }
 
 @media (max-width: 640px) {
@@ -118,6 +119,31 @@
   .app-page { padding: var(--space-4); }
   .app .panel { padding: var(--space-4); }
   .app .panel--table, .app-nav span:not(.cur) { display: none; }
+  /* Figure 2 keeps its CVE panel: the Review flag is what its caption
+     describes. Both CVEs are High, as the summary says, so the severity
+     column goes, and each CVE stacks over what it applies to. */
+  .app .panel--below { display: block; }
+  .panel--below .table thead, .panel--below .table td:nth-child(2) { display: none; }
+  .panel--below .table tr { display: grid; gap: var(--space-1); padding: var(--space-3) 0; border-bottom: var(--stroke-hairline) solid var(--line); }
+  .panel--below .table tr:last-child { border-bottom: 0; }
+  .app .panel--below .table td { display: block; height: auto; padding: 0; border: 0; }
+  /* Figure 1 keeps its table on phones, as library, status and severity:
+     it is what ties the overview to the hero and to Figure 2. The side
+     panel of analysis details goes instead. */
+  .app--overview .panel--table { display: block; }
+  .app--overview .table thead, .app--overview .table td:nth-child(2), .app--overview .table td:nth-child(4) { display: none; }
+  .app--overview .table tr {
+    display: grid; grid-template-columns: minmax(0, 1fr) 6.5rem; align-items: center; column-gap: var(--space-3); row-gap: var(--space-1);
+    padding: var(--space-3) 0; border-bottom: var(--stroke-hairline) solid var(--line);
+  }
+  .app--overview .table tr:last-child { border-bottom: 0; }
+  .app--overview .table td { display: block; height: auto; padding: 0; border: 0; }
+  .app--overview .table td:first-child { grid-column: 1; grid-row: 1; padding: 0; }
+  .app--overview .table td.status { grid-column: 1; grid-row: 2; font: var(--text-small); color: var(--ink-secondary); }
+  .app--overview .table td.status .flag { margin-left: 0; }
+  .app--overview .table td:last-child { grid-column: 2; grid-row: 1 / span 2; padding: 0; }
+  .app--overview .app-side > .panel:last-child { display: none; }
+  .files li { flex-wrap: wrap; column-gap: var(--space-3); }
   .ulab { width: 128px; }
 }
 .app .table td.applies { white-space: normal; }
