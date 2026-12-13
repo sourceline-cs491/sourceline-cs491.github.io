@@ -52,10 +52,21 @@
 </header>
 
 <main id="main" tabindex="-1">
-  <div class="wrap notfound">
-    <h1>Page not found</h1>
-    <p>There is no page at this address. The project lives on a single page.</p>
-    <div class="actions"><a class="btn btn--primary" href="/">Go to the Sourceline home page</a></div>
+  <div class="wrap">
+  <div class="notfound" data-notfound>
+    <h1 class="notfound__title">Page not found</h1>
+    <dl class="lookup">
+      <div class="lookup__row lookup__row--none">
+        <dt class="lookup__path"><span class="lookup__this">This address</span></dt>
+        <dd>No page here</dd>
+      </div>
+      <div class="lookup__row">
+        <dt class="lookup__path"><code class="lookup__to">/</code></dt>
+        <dd class="lookup__what">The project, on a single page</dd>
+      </div>
+    </dl>
+    <div class="actions"><a class="btn btn--primary btn--lg lookup__go" href="/">Go to the home page</a></div>
+  </div>
   </div>
 </main>
 

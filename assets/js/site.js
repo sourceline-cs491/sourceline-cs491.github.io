@@ -141,6 +141,40 @@
     mark();
   }
 
+  // 404: show the address that was opened, and if its last part names a
+  // section (/reports, /team.html, /how-it-works), point to that section.
+  var lookup = document.querySelector('[data-notfound]');
+  if (lookup) {
+    var path = window.location.pathname;
+    try { path = decodeURIComponent(path); } catch (e) {}
+    var chars = Array.from ? Array.from(path) : path.split('');
+    var shown = document.createElement('code');
+    // Long addresses keep both ends, since the last part is what names a
+    // section; lines may break after each slash.
+    var text = chars.length > 80 ? chars.slice(0, 39).join('') + '\u2026' + chars.slice(-40).join('') : path;
+    text.split('/').forEach(function (part, i) {
+      if (i > 0) {
+        shown.appendChild(document.createTextNode('/'));
+        shown.appendChild(document.createElement('wbr'));
+      }
+      if (part) shown.appendChild(document.createTextNode(part));
+    });
+    var holder = lookup.querySelector('.lookup__this');
+    holder.parentNode.replaceChild(shown, holder);
+    var last = path.toLowerCase().replace(/\/+$/, '').split('/').pop().replace(/\.html?$/, '');
+    [].slice.call(document.querySelectorAll('.site-nav a[href^="/#"]')).some(function (a) {
+      var label = a.getAttribute('data-label');
+      var id = a.getAttribute('href').slice(2);
+      if (!last || (last !== id && last !== label.toLowerCase().replace(/\s+/g, '-'))) return false;
+      lookup.querySelector('.lookup__to').textContent = '/#' + id;
+      lookup.querySelector('.lookup__what').textContent = label + ', a section of the home page';
+      var go = lookup.querySelector('.lookup__go');
+      go.setAttribute('href', '/#' + id);
+      go.textContent = 'Go to ' + label;
+      return true;
+    });
+  }
+
   // On narrow phones the nav row scrolls; a link that gets keyboard focus
   // while partly off the edge is brought fully into view, ring included.
   var nav = document.querySelector('.site-nav');
