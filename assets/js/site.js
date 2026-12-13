@@ -45,9 +45,11 @@
     var source = document.getElementById(button.getAttribute('data-copy'));
     var timer = null;
 
-    function say(text) {
-      label.textContent = text;
-      if (status) status.textContent = text;
+    // The visible label stays short so the bar keeps its width; the status
+    // region says the whole thing.
+    function say(shown, spoken) {
+      label.textContent = shown;
+      if (status) status.textContent = spoken || shown;
       clearTimeout(timer);
       timer = setTimeout(function () {
         label.textContent = 'Copy JSON';
@@ -68,11 +70,11 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(source.textContent).then(
           function () { say('Copied'); },
-          function () { selectSource(); say('Selected, press Ctrl+C'); }
+          function () { selectSource(); say('Selected', 'Selected, copy it now'); }
         );
       } else {
         selectSource();
-        say('Selected, press Ctrl+C');
+        say('Selected', 'Selected, copy it now');
       }
     });
   });
