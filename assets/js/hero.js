@@ -17,17 +17,17 @@
   var body = stage.querySelector('.stage__body');
   var ctrl = stage.querySelector('.stage__ctrl');
   var marks = toArray(stage.querySelectorAll('.group__marks i'));
-  var names = toArray(stage.querySelectorAll('.group__name'));
+  var names = toArray(stage.querySelectorAll('.group__name, .group__flag'));
   var rule = stage.querySelector('.group__rule');
   var key = stage.querySelector('.groups__key');
   var result = stage.querySelector('.result');
   var versionsHead = stage.querySelector('.versions__head');
   var vset = stage.querySelector('.vset');
-  var edge = stage.querySelector('.review__edge');
+  var edge = stage.querySelector('.review .edge');
   var reviewTitle = stage.querySelector('.review__title');
   var reviewText = stage.querySelector('.review__text');
   var cve = stage.querySelector('.cve');
-  var segments = toArray(stage.querySelectorAll('.cve .meter i.on'));
+  var segments = toArray(stage.querySelectorAll('.cve .meter.h i:nth-child(-n+3)'));
   var prov = stage.querySelector('.result__prov-typed');
   var NS = 'http://www.w3.org/2000/svg';
   // The byte stream is set in id-body: its font and its line height make the grid.
@@ -102,21 +102,22 @@
 
   function clearScene() {
     while (svg.firstChild) svg.removeChild(svg.firstChild);
-    [rule, key, result, versionsHead, vset, edge, reviewTitle, reviewText, cve].concat(names, marks).forEach(function (node) {
+    [rule, key, result, versionsHead, vset, edge, reviewTitle, reviewText, cve].concat(names, marks).filter(Boolean).forEach(function (node) {
       node.removeAttribute('style');
     });
     segments.concat(chars).forEach(function (node) { node.classList.remove('lit'); });
   }
 
-  function stopWatching() {
-    seen = true;
-    if (observer) { observer.disconnect(); observer = null; }
-  }
+  function stopWatching() { seen = true; }
 
+  // The final frame shows first, so a failure below can never leave the
+  // stage hidden.
   function settle() {
-    if (timeline) { timeline.kill(); timeline = null; }
-    clearScene();
     stage.classList.add('is-done');
+    try {
+      if (timeline) { timeline.kill(); timeline = null; }
+      clearScene();
+    } catch (err) {}
   }
 
   // Draw the byte grid and pick one run of bytes per group mark.
@@ -132,8 +133,10 @@
     var charW = probe.getComputedTextLength() / 10 || 7.8;
     svg.removeChild(probe);
 
+    var cols = Math.max(8, Math.min(32, Math.floor((w + charW) / (charW * 3))));
+    // Spread the bytes so the grid runs to the stage's right edge.
+    charW = w / (cols * 3 - 1);
     var cell = charW * 3;
-    var cols = Math.max(8, Math.min(32, Math.floor((w + charW) / cell)));
     var rows = Math.max(6, Math.floor(h / ROW));
     var rand = random(0x5017CE);
     var magic = ['7f', '45', '4c', '46', '01', '01', '01', '00'];
@@ -155,7 +158,7 @@
       for (c = 0; c < cols; c++) {
         bytes.push(r === 0 && c < magic.length ? magic[c] : ('0' + Math.floor(rand() * 256).toString(16)).slice(-2));
       }
-      var text = el('text', { 'class': 'st-hex', x: 0, y: r * ROW + ROW * 0.7 });
+      var text = el('text', { 'class': 'st-hex', x: 0, y: r * ROW + ROW * 0.7, textLength: cols * cell - charW, lengthAdjust: 'spacing' });
       text.textContent = bytes.join(' ');
       hex.appendChild(text);
       rowEls.push(text);
@@ -194,7 +197,7 @@
         'class': 'st-blk' + (mark.closest('.group--none') ? ' st-blk--soft' : ''),
         x: run.col * cell - charW / 2,
         y: run.row * ROW + (ROW - BLOCK_H) / 2,
-        width: run.len * cell - charW,
+        width: run.len * cell,
         height: BLOCK_H
       });
       blocks.appendChild(rect);
@@ -219,6 +222,7 @@
   }
 
   function build() {
+    if (!rule || !key || !result || !vset || !edge || !cve || !prov || segments.length !== 3) throw new Error('hero markup changed');
     if (timeline) timeline.kill();
     clearScene();
     stage.classList.remove('is-done');
@@ -295,11 +299,25 @@
 
     if (reduce.matches) { settle(); }
     else {
+      // Plays once a third of the stage, or most of the view, is on screen,
+      // and holds while less than a fifth of it, or of the view, is, so the
+      // sequence never runs unseen and still plays in a short window.
+      var steps = [];
+      for (var t = 0; t <= 20; t++) steps.push(t / 20);
       observer = new IntersectionObserver(function (entries) {
-        if (seen || !entries[0].isIntersecting) return;
-        stopWatching();
-        play();
-      }, { threshold: 0.35 });
+        var e = entries[0];
+        var shown = e.isIntersecting ? e.intersectionRect.height : 0;
+        var tall = e.boundingClientRect.height;
+        var view = (e.rootBounds && e.rootBounds.height) || window.innerHeight;
+        if (!seen) {
+          if (shown > 0 && shown >= Math.min(0.35 * tall, 0.6 * view)) { stopWatching(); play(); }
+          return;
+        }
+        if (timeline) {
+          if (shown < Math.min(0.2 * tall, 0.3 * view)) timeline.pause();
+          else timeline.resume();
+        }
+      }, { threshold: steps });
       observer.observe(body);
     }
 
