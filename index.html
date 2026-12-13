@@ -313,14 +313,14 @@
             <h3 class="flow__name">Extract</h3>
             <p class="flow__what">Unpacks the firmware image and collects the program files inside it.</p>
             <p class="flow__out"><span class="visually-hidden">Produces: </span><code>/usr/sbin/uhttpd</code> <code>/lib/libz.so.1</code></p>
-            <p class="flow__limit"><span class="edge" aria-hidden="true"></span><span class="visually-hidden">Can miss: </span>ELF files that aren't ARM32 or MIPS32 are skipped and listed with the reason.</p>
+            <p class="flow__limit"><span class="edge" aria-hidden="true"></span><span class="visually-hidden">Can miss: </span>ELF files that aren't ARM32 <span class="nb">little-endian</span> or MIPS32 <span class="nb">big-endian</span> are skipped and listed with the reason.</p>
           </li>
           <li class="flow__step r">
             <span class="flow__n" aria-hidden="true">2</span>
             <h3 class="flow__name">Recover functions</h3>
             <p class="flow__what">Disassembles each program with Ghidra, finds its functions without symbols and fingerprints each one.</p>
             <p class="flow__out"><span class="visually-hidden">Produces: </span><code>FUN_0040a1c4</code> <code>FUN_0040a3f0</code></p>
-            <p class="flow__limit"><span class="edge" aria-hidden="true"></span><span class="visually-hidden">Can miss: </span>Some function starts aren't found in stripped code (nearly half of libexpat's on ARM32 at <span class="mono">-O2</span>), so fewer functions can match.</p>
+            <p class="flow__limit"><span class="edge" aria-hidden="true"></span><span class="visually-hidden">Can miss: </span>Some function starts aren't found in stripped code, so fewer functions can match.</p>
           </li>
           <li class="flow__step r">
             <span class="flow__n" aria-hidden="true">3</span>
@@ -339,7 +339,7 @@
           <li class="flow__step r">
             <span class="flow__n" aria-hidden="true">5</span>
             <h3 class="flow__name">Report</h3>
-            <p class="flow__what">Finds the known CVEs for each version set in the National Vulnerability Database and writes a CycloneDX SBOM.</p>
+            <p class="flow__what">Looks up each version set's known CVEs in the National Vulnerability Database (NVD) and writes a CycloneDX SBOM.</p>
             <p class="flow__out"><span class="visually-hidden">Produces: </span><code>CVE-20XX-0001</code> <code>sbom.cdx.json</code></p>
             <p class="flow__limit"><span class="edge" aria-hidden="true"></span><span class="visually-hidden">Can miss: </span>A library the vulnerability data doesn't cover reads “Not checked”, never 0 CVEs.</p>
           </li>
