@@ -167,12 +167,13 @@
     </div>
   </section>
 
-  <section class="example" aria-label="Example analysis overview">
+  <section class="section example" aria-label="Example analysis overview" data-reveal="figure">
     <div class="wrap">
-      <figure class="figure">
-        <p class="figure-note">Example analysis. Example Router X1 is not a real device, and these numbers are not measured results.</p>
+      <hr class="section-rule">
+      <figure class="figure r">
+        <p class="figure-note">Example data, not a real analysis. Example Router X1 is not a real device.</p>
         <div class="frame">
-          <div class="app" inert aria-hidden="true">
+          <div class="app app--overview" inert aria-hidden="true">
             <div class="app-bar">
               <span class="app-brand">Sourceline</span>
               <span class="app-nav"><span class="cur">Analyses</span><span>Corpus</span><span>Benchmark</span></span>
@@ -252,6 +253,7 @@
             </div>
           </div>
         </div>
+        <p class="visually-hidden">Example Router X1, firmware 2.4.1, ARM32, 214 binaries with 3 skipped, analyzed 28 Oct 2026 with corpus a1f3c9e and method identify-v1.1. Components found, 5, by highest severity: critical 1, high 2, medium 1 (unconfirmed), low 0, no known CVEs 1. Binaries: 12 contain known components, 199 contain none, 3 skipped. Highest-risk components: mbedTLS 2.28.1, present, 9 CVEs, critical; zlib 1.2.11 and 1.2.12, present, 6 CVEs, high; libexpat 2.8.2, present, 5 CVEs, high; freetype 2.10.4, unconfirmed, 4 CVEs, medium. Vulnerabilities, 24: critical 2, high 7, medium 11, low 4.</p>
         <figcaption><b>Figure 1</b><span>Analysis overview in the Sourceline web app: the components found, how many of the 214 binaries contain them, and the CVEs by severity.</span></figcaption>
       </figure>
     </div>

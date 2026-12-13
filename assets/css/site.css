@@ -271,7 +271,6 @@ main:focus { outline: none; }
   .stage__ctrl, .stage.can-play .stage__ctrl { display: none; }
 }
 
-.example { padding-bottom: var(--section-pad); }
 .example .figure { margin-top: 0; }
 
 .meta {
@@ -291,7 +290,9 @@ main:focus { outline: none; }
 
 .figure { margin-top: var(--space-7); }
 .figure--tight { margin-top: 0; }
-.figure-note { font: var(--text-small); color: var(--ink-secondary); margin-bottom: var(--space-3); }
+/* The example-data label reads like the hero's; the frame border below is
+   its rule. */
+.figure-note { display: flex; align-items: center; min-height: var(--control); font: var(--text-small); color: var(--ink-secondary); margin-bottom: var(--space-3); }
 .frame {
   background: var(--canvas);
   border: var(--stroke-hairline) solid var(--line-strong);
@@ -300,7 +301,7 @@ main:focus { outline: none; }
 }
 .figure figcaption {
   margin-top: var(--space-3); max-width: 96ch;
-  font: var(--text-small); color: var(--ink-muted);
+  font: var(--text-small); color: var(--ink-muted); text-wrap: pretty;
 }
 .figure figcaption b { color: var(--ink-secondary); font-weight: 600; margin-right: var(--space-2); }
 
