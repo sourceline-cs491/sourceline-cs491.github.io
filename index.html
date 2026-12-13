@@ -326,14 +326,14 @@
             <span class="flow__n" aria-hidden="true">3</span>
             <h3 class="flow__name">Match</h3>
             <p class="flow__what">Looks up each fingerprint among the team's own builds of every library release in the corpus.</p>
-            <p class="flow__out"><span class="visually-hidden">Produces: </span><code>FUN_0040a1c4</code> <span class="flow__is">is</span> <code>inflate_fast</code></p>
+            <p class="flow__out"><span class="visually-hidden">Produces: </span><span><code>FUN_0040a1c4</code> <span class="flow__is">is</span> <code>inflate_fast</code></span></p>
             <p class="flow__limit"><span class="edge" aria-hidden="true"></span><span class="visually-hidden">Can miss: </span>A library or build setting missing from the corpus can't be matched.</p>
           </li>
           <li class="flow__step r">
             <span class="flow__n" aria-hidden="true">4</span>
             <h3 class="flow__name">Identify</h3>
             <p class="flow__what">Gives each library a status and keeps every version its matched code is consistent with.</p>
-            <p class="flow__out"><span class="visually-hidden">Produces: </span><span class="flow__lib">zlib</span> <code>1.2.11, 1.2.12</code> <span class="flow__status">Present</span></p>
+            <p class="flow__out"><span class="visually-hidden">Produces: </span><span class="flow__pair"><span class="flow__lib">zlib</span> <code class="flow__vset">1.2.11, 1.2.12</code></span> <span><span class="flow__is">status</span> Present</span></p>
             <p class="flow__limit"><span class="edge" aria-hidden="true"></span><span class="visually-hidden">Can miss: </span>Releases that compile to identical code can't be told apart, so all of them are reported.</p>
           </li>
           <li class="flow__step r">
@@ -341,7 +341,7 @@
             <h3 class="flow__name">Report</h3>
             <p class="flow__what">Looks up each version set's known CVEs in the National Vulnerability Database (NVD) and writes a CycloneDX SBOM.</p>
             <p class="flow__out"><span class="visually-hidden">Produces: </span><code>CVE-20XX-0001</code> <code>sbom.cdx.json</code></p>
-            <p class="flow__limit"><span class="edge" aria-hidden="true"></span><span class="visually-hidden">Can miss: </span>A library the vulnerability data doesn't cover reads “Not checked”, never 0 CVEs.</p>
+            <p class="flow__limit"><span class="edge" aria-hidden="true"></span><span class="visually-hidden">Can miss: </span>A library the vulnerability data doesn't cover reads <span class="nb">“Not checked”</span>, never <span class="nb">0 CVEs</span>.</p>
           </li>
         </ol>
       </div>

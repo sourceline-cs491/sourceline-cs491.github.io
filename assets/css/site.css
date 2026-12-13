@@ -385,6 +385,24 @@ main:focus { outline: none; }
   border-left: var(--stroke-hairline) solid var(--line);
 }
 .flow__step:nth-child(2) { border-left: 0; padding-left: 0; }
+.flow__step:last-child { padding-right: 0; }
+/* Five columns of outlined boxes: the gutter lives in the grid, with the
+   divider drawn in it, so every stage's boxes are the same width. */
+@media (min-width: 1001px) {
+  .flow { column-gap: calc(2 * var(--space-4)); }
+  .flow__step, .flow__step:nth-child(2), .flow__step:last-child { position: relative; padding: var(--space-5) 0; border-left: 0; }
+  .flow__step:not(:nth-child(2))::before {
+    content: ''; position: absolute; top: 0; bottom: 0; left: calc(-1 * var(--space-4));
+    border-left: var(--stroke-hairline) solid var(--line);
+  }
+}
+/* The narrowest five-column widths take room from the gutter and the box
+   insets, so a library stays on one line with its version set. */
+@media (min-width: 1001px) and (max-width: 1100px) {
+  .flow { column-gap: calc(2 * var(--space-3)); }
+  .flow__step:not(:nth-child(2))::before { left: calc(-1 * var(--space-3)); }
+  .flow__out, .flow__limit { padding-inline: var(--space-2); }
+}
 .flow__n { font: var(--title-section); color: var(--ink-muted); font-variant-numeric: tabular-nums; }
 .flow__name { font: var(--title-section); }
 .flow__what, .ways__what { font: var(--reading); }
@@ -396,26 +414,27 @@ main:focus { outline: none; }
 }
 .flow__out code, .ways__reads code { font: var(--id-body); overflow-wrap: anywhere; }
 .ways__reads code { text-wrap: balance; }
-.ways__limit { text-wrap: pretty; }
+/* One output per line, so two identifiers never read as one string. */
+.flow__out { flex-direction: column; align-items: flex-start; }
 .flow__limit .mono { white-space: nowrap; }
+.flow__out .flow__vset, .flow__out .flow__pair { white-space: nowrap; }
 .flow__is { color: var(--ink-secondary); }
 .flow__lib { font-weight: 600; }
 .flow__limit, .ways__limit {
   position: relative; padding: var(--space-2) var(--space-3);
-  font: var(--text-small); color: var(--ink);
+  font: var(--text-small); color: var(--ink); text-wrap: pretty;
 }
 
 @media (max-width: 1000px) {
   .flow { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
-  .flow__step, .flow__step:nth-child(2) {
+  .flow__step, .flow__step:nth-child(2), .flow__step:last-child {
     grid-row: auto; grid-template-rows: none;
-    grid-template-columns: var(--space-6) minmax(0, 1fr); column-gap: var(--space-3);
+    grid-template-columns: var(--space-6) minmax(0, var(--mk-measure)); column-gap: var(--space-3);
     padding: var(--space-5) 0; border-left: 0;
   }
   .flow__step + .flow__step { border-top: var(--stroke-hairline) solid var(--line); }
   .flow__step > :not(.flow__n) { grid-column: 2; }
   .flow__n { grid-row: 1; }
-  .flow__out, .flow__limit { max-width: var(--mk-measure); }
 }
 
 /* Evidence: statuses */
